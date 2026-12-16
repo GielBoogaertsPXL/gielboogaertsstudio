@@ -1,6 +1,12 @@
 [
   {
     "id": "typeinterplay",
+
+    "seo": {
+      "title": "Type-Inter-Play",
+      "description": "Experimental editorial design project exploring typography as a navigational system within printed publications."
+    },
+
     "title": "TYPE-INTER-PLAY",
     "cover": "/images/typeinterplay/TIP_hero.webp",
     "titleLines": [
@@ -88,6 +94,12 @@
   },
   {
     "id": "phoneticalphabet",
+
+    "seo": {
+      "title": "Phonetic Alphabet Archive",
+      "description": "Interactive digital archive of phonetic alphabets."
+    },
+
     "title": "PHONETIC ALPHABET ARCHIVE",
     "cover": "/images/phoneticalphabet/PAA_hero.webp",
     "titleLines": [
@@ -177,6 +189,12 @@
   },
   {
     "id": "hybridpublishing",
+
+    "seo": {
+      "title": "Hybrid Publishing",
+      "description": "Collaborative publication with concert photographer Senne Houben."
+    },
+
     "title": "HYBRID PUBLISHING",
     "cover": "/images/hybridpublishing/HP_hero.webp",
     "titleLines": [
@@ -281,6 +299,12 @@
   },
   {
     "id": "microtype",
+
+    "seo": {
+      "title": "Microtype",
+      "description": "Typographic booklet and poster based on an article by Martin Majoor, exploring navigation between interconnected printed formats."
+    },
+
     "title": "MICROTYPE",
     "cover": "/images/microtype/MT_hero.webp",
     "titleLines": [
@@ -362,6 +386,12 @@
   },
   {
     "id": "eopa",
+
+    "seo": {
+      "title": "EOPA — Encyclopedia of Phonetic Alphabets",
+      "description": "A three-volume typographic research publication documenting 51 phonetic alphabets and over 3,700 graphemes."
+    },
+
     "title": "EOPA",
     "cover": "/images/eopa/EOPA_hero.webp",
     "titleLines": [
@@ -512,6 +542,12 @@
   },
   {
     "id": "virgajesse",
+
+    "seo": {
+      "title": "Virga Jesse Festivities 2024",
+      "description": "Publication design for the Rik Rappoort exhibition during the 2024 Virga Jesse Festivities."
+    },
+
     "title": "VIRGA JESSE",
     "cover": "/images/virgajesse/VG_hero.webp",
     "titleLines": [
@@ -583,6 +619,12 @@
   },
   {
     "id": "jumbledscript",
+
+    "seo": {
+      "title": "Jumbled Script",
+      "description": "Experimental graphic book and poster series investigating how typography can visualise the experience of dyslexia."
+    },
+
     "title": "JUMBLED SCRIPT",
     "cover": "/images/jumbledscript/JS_hero.webp",
     "titleLines": [
