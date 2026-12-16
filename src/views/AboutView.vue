@@ -2,8 +2,20 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '/scripts/useScrollReveal'
+import { useSeoMeta } from '@unhead/vue'
 
 const { t } = useI18n()
+
+useSeoMeta({
+  title: 'About — Giel Boogaerts',
+  description: 'Giel Boogaerts is a Belgian graphic and digital designer with a background in typography, book design, visual communication and front-end development.',
+  ogTitle: 'About — Giel Boogaerts',
+  ogDescription: 'A multidisciplinary design practice informed by typography, conceptual thinking and a systematic approach to visual communication.',
+  ogType: 'profile',
+  twitterCard: 'summary_large_image',
+  twitterTitle: 'About — Giel Boogaerts',
+  twitterDescription: 'Graphic and digital designer with a background in typography and book design.'
+})
 
 const { el: profileEl, visible: profileVisible } = useScrollReveal()
 const { el: p1El, visible: p1Visible } = useScrollReveal()
