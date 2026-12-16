@@ -1,51 +1,95 @@
 export default {
-  nav: {
-    home: 'HOME',
-    work: 'WERK',
-    about: 'OVER',
-    menu: 'MENU',
-    close: 'SLUITEN',
+  "nav": {
+    "home": "HOME",
+    "work": "WERK",
+    "about": "OVER",
+    "menu": "MENU",
+    "close": "SLUITEN",
+    "dark": "DONKER",
+    "light": "LICHT"
   },
-  footer: {
-    contact: 'Contacteer mij:',
-    privacy: 'Privacybeleid',
+  "footer": {
+    "privacy": "Privacybeleid"
   },
-  welcome: {
-    skill1: 'Grafisch,',
-    skill2: 'Boek-',
-    skill3: '& Webdesign',
-    work: 'Bekijk al het werk',
-    introduction1: 'Zelfstandig grafisch vormgever uit België, gespecialiseerd in ',
-    introduction2: 'visuele identiteiten, ',
-    introduction3: 'boekontwerp ',
-    introduction4: '& ',
-    introduction5: 'webdesign.',
+  "home": {
+    "intro": {
+      "firstLine": "GRAFISCH &",
+      "secondLine": "DIGITAAL ONTWERPER",
+      "description": "Actief in België, actief op het gebied van visuele identiteiten, webdesign & boekontwerp. Een sterke conceptuele aanpak wordt gecombineerd met oog voor detail om ervaringen te creëren in print en digitale media."
+    },
+    "manifest": {
+      "line1": "Elk project begint met een {idea}",
+      "line1Terms": {
+        "idea": "idee"
+      },
+      "line2": "uitgewerkt door {research} en {experimentation}",
+      "line2Terms": {
+        "research": "onderzoek",
+        "experimentation": "experiment"
+      },
+      "line3": "tot een {thoughtful} visuele oplossing",
+      "line3Terms": {
+        "thoughtful": "doordachte"
+      },
+      "line4": "waarin {vorm} en {function} samenkomen.",
+      "line4Terms": {
+        "vorm": "vorm",
+        "function": "functie"
+      }
+    },
+    "photography": {
+      "firstLine": "& WAT",
+      "secondLine": "FOTOGRAFIE"
+    },
+    "contact": {
+      "firstPart": "Altijd open om",
+      "secondPart": "{together} iets nieuws te creëren.",
+      "secondPartTerms": {
+        "together": "samen"
+      }
+    }
   },
-  about: {
-    title: 'OVER',
-    p1: 'IK BEN GIEL BOOGAERTS, EEN 24-JARIGE GRAFISCH ONTWERPER DIE MOMENTEEL DE OPLEIDING DIGITALE VORMGEVING VOLGT.',
-    p2: 'HET IS MIJN DOEL MIJ TE ONDERSCHEIDEN DOOR ORIGINALITEIT EN CONCEPTUEEL DENKEN. IK GELOOF DAT ONTWERP GEDREVEN MOET WORDEN DOOR FUNCTIONALITEIT, ZODAT ELK PROJECT EEN DIEPERE BETEKENIS KRIJGT.',
-    p3_pre: 'IK BEN MET ONDERSCHEIDING AFGESTUDEERD AAN DE ',
-    p3_master: 'INTERNATIONALE MASTER READING TYPE & TYPOGRAPHY',
-    p3_mid: ' AAN PXL-MAD HASSELT ONDER BEGELEIDING VAN PROF. DR. ANN BESSEMANS, VOLTOOIDE ',
-    p3_digital: 'BOEK & TYPOGRAFIE',
-    p3_mid2: ' AAN HET PLANTIN-MORETUS MUSEUM ANTWERPEN, EN VOLG MOMENTEEL ',
-    p3_book: 'DIGITALE VORMGEVING',
-    p3_end: ' AAN PXL DIGITAL HASSELT.',
-    keywords_label: 'KEYWORDS',
-    keywords: 'DUTCH DESIGN, MODERN, CONCEPTGEDREVEN, SYSTEEM, ZWITSERSE STIJL, TOTAL DESIGN',
-    quote: '"INHOUD GAAT VOOR ONTWERP. ONTWERP ZONDER INHOUD IS GEEN ONTWERP, HET IS DECORATIE."',
-    quote_person: 'Jeffrey Zeldman',
+  "about": {
+    "profile": {
+      "role": "ONTWERPER"
+    },
+    "education": "Met onderscheiding afgestudeerd aan de {master} aan PXL-MAD Hasselt onder begeleiding van prof. dr. Ann Bessemans & READSEARCH, {book} met grote onderscheiding afgerond aan het Plantin-Moretus Museum Antwerpen en momenteel bezig met de opleiding {digital} aan PXL Digital Hasselt.",
+    "educationTerms": {
+      "master": "Internationale Master Reading Type & Typography",
+      "book": "Boek & Typografie",
+      "digital": "Digitale Vormgeving"
+    },
+    "internships": "Geïnspireerd door stages bij {undercast} Antwerpen en {claes} Brussel",
+    "internshipsTerms": {
+      "undercast": "Undercast Studio",
+      "claes": "Atelier Claes Dejans"
+    },
+    "philosophy": "Ik probeer me te onderscheiden door originaliteit & concept. Ik geloof dat esthetiek onderbouwd moet zijn, zodat elk project een diepere betekenis krijgt.",
+    "keywords": {
+      "dutch": "Dutch design",
+      "concept": "Conceptgedreven",
+      "system": "Systeem",
+      "swiss": "Zwitserse stijl",
+      "total": "Total design"
+    },
+    "quote": {
+      "text": "\"INHOUD GAAT VOOR ONTWERP. ONTWERP ZONDER INHOUD IS GEEN ONTWERP, HET IS DECORATIE.\"",
+      "author": "Jeffrey Zeldman"
+    }
   },
-  work: {
-    title: 'WERK',
+  "project": {
+    "back": "Terug naar overzicht",
+    "context": "Context",
+    "role": "Rol",
+    "otherWork": "ANDER WERK",
+    "tags": {
+      "EDITORIAL": "REDACTIONEEL",
+      "WEBDESIGN": "WEBDESIGN"
+    }
   },
-  project: {
-    back: '← Terug',
-    prev: '← Vorige',
-    next: 'Volgende →',
-    not_found: 'Pagina niet gevonden',
-    not_found_message: 'Niks te zien hier...',
-    not_found_button: 'Home',
-  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "message": "Niks te zien hier...",
+    "button": "Home"
+  }
 }

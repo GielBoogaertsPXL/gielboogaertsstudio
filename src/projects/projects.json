@@ -1,489 +1,11 @@
 [
   {
-    "id": "microtype",
-    "title": "MICROTYPE",
-    "cover": "/images/microtype/MT_hero.webp",
-    "titleLines": [
-      "MICROTYPE"
-    ],
-    "video": {
-      "mp4": "/images/microtype/MT_video.mp4",
-      "webm": "/images/microtype/MT_video.webm"
-    },
-    "description": {
-      "en": [
-        "Microtype is an editorial design project exploring the relationship between a booklet and its accompanying poster. It investigates how typography can guide navigation between two interconnected printed formats.",
-        "Based on the article 'Had de koning schoenmaat 49?' by Martin Majoor, the project connects the main content in the form of a booklet with an addendum presented on the poster.",
-        "Each chapter was reduced to its initials, which became the main navigational elements throughout the publication. A distinction between the front and back of the poster is created through solid and outlined initials. The poster can also be folded to function as a second booklet."
-      ],
-      "nl": [
-        "Microtype is een redactioneel ontwerpproject dat de relatie onderzoekt tussen een boekje en de bijhorende poster. Het project verkent hoe typografie kan dienen als navigatiemiddel tussen twee verbonden drukwerken.",
-        "Het project is gebaseerd op het artikel 'Had de koning schoenmaat 49?' van Martin Majoor en verbindt de hoofdinhoud in de vorm van een boekje met een addendum dat op de poster wordt geplaatst.",
-        "Elk hoofdstuk werd teruggebracht tot de initialen, die als belangrijkste navigatie-elementen doorheen de publicatie worden gebruikt. Een onderscheid tussen de voor- en achterkant van de poster wordt gemaakt aan de hand van volle en open initialen. De poster kan bovendien worden gevouwen en zo functioneren als een tweede boekje."
-      ]
-    },
-    "year": "2022",
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Booklet",
-            "nl": "Boekje"
-          },
-          {
-            "en": "Poster",
-            "nl": "Poster"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Editorial",
-            "nl": "Editoriaal"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "Navigation",
-            "nl": "Navigatie"
-          },
-          {
-            "en": "Text",
-            "nl": "Tekst"
-          },
-          {
-            "en": "148 x 210mm",
-            "nl": "148 x 210mm"
-          }
-        ]
-      }
-    },
-    "media": [
-      {
-        "type": "image",
-        "src": "/images/microtype/MT_hero.webp",
-        "position": "first",
-        "alt": {
-          "en": "Microtype booklet cover",
-          "nl": "Microtype boekje omslag"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/microtype/MT_booklet&poster1.webp",
-        "position": "second",
-        "alt": {
-          "en": "Microtype booklet and poster side by side",
-          "nl": "Microtype boekje en poster naast elkaar"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/microtype/MT_spread1.webp",
-        "position": "third",
-        "alt": {
-          "en": "Microtype inner spread",
-          "nl": "Microtype binnenpagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/microtype/MT_booklet&poster2.webp",
-        "position": "fourth",
-        "alt": {
-          "en": "Microtype booklet and poster detail",
-          "nl": "Microtype boekje en poster detail"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/microtype/MT_poster.webp",
-        "position": "fifth",
-        "alt": {
-          "en": "Microtype poster",
-          "nl": "Microtype poster"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/microtype/MT_spread2.webp",
-        "position": "first",
-        "alt": {
-          "en": "Microtype second inner spread",
-          "nl": "Microtype tweede binnenpagina"
-        }
-      }
-    ]
-  },
-  {
-    "id": "jumbledscript",
-    "title": "JUMBLED SCRIPT",
-    "cover": "/images/jumbledscript/JS_hero.webp",
-    "titleLines": [
-      "JUMBLED SCRIPT"
-    ],
-    "video": {
-      "mp4": "/images/jumbledscript/JS_video.mp4",
-      "webm": "/images/jumbledscript/JS_video.webm"
-    },
-    "description": {
-      "en": [
-        "Jumbled Script is my bachelor's graduation project investigating how graphic design can visualise the experience of dyslexia. The project combines typography, graphic design and research in a graphic book and poster series.",
-        "By overlapping characters with similar shapes, I created a visual representation of how letters can become jumbled when reading with dyslexia. The different possible variations of a character and its counterparts are combined into a single abstract form, revealing the underlying similarities between these letters.",
-        "These new shapes were developed into functional typefaces, which were then used to construct semi-unreadable texts by setting so-called dyslexic trigger words in the dyslexic typeface.",
-        "The posters consist of enlarged spreads from the book, extending the visual language of the publication into a larger format."
-      ],
-      "nl": [
-        "Jumbled Script is mijn bachelorproef waarin ik onderzoek hoe grafisch ontwerp de ervaring van dyslexie kan visualiseren. Het project combineert typografie, grafisch ontwerp en onderzoek in een grafisch boek en een reeks posters.",
-        "Door letters met gelijkaardige vormen over elkaar te plaatsen, creëerde ik een visuele weergave van hoe letters tijdens het lezen door elkaar kunnen raken bij dyslexie. De verschillende mogelijke variaties van een letter en haar tegenhangers worden samengebracht in één abstracte vorm, waardoor de onderliggende overeenkomsten tussen deze letters zichtbaar worden.",
-        "Deze nieuwe vormen werden uitgewerkt tot functionele lettertypes, die vervolgens werden gebruikt om semi-onleesbare teksten te creëren door zogenaamde dyslexie-triggerwoorden in het dyslectische lettertype te zetten.",
-        "De posters bestaan uit uitvergrote spreads uit het boek en vertalen zo de visuele taal van de publicatie naar een groter formaat."
-      ]
-    },
-    "year": "2024",
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Book",
-            "nl": "Boek"
-          },
-          {
-            "en": "Posters",
-            "nl": "Posters"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Editorial",
-            "nl": "Editoriaal"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "Research",
-            "nl": "Onderzoek"
-          },
-          {
-            "en": "210 x 280mm",
-            "nl": "210 x 280mm"
-          }
-        ]
-      }
-    },
-    "media": [
-      {
-        "type": "image",
-        "src": "/images/jumbledscript/JS_hero.webp",
-        "position": "first",
-        "alt": {
-          "en": "Jumbled Script book cover",
-          "nl": "Jumbled Script boek omslag"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/jumbledscript/JS_spread1.webp",
-        "position": "second",
-        "alt": {
-          "en": "Jumbled Script book spread",
-          "nl": "Jumbled Script boekpagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/jumbledscript/JS_poster1.webp",
-        "position": "third",
-        "alt": {
-          "en": "Jumbled Script first poster",
-          "nl": "Jumbled Script eerste poster"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/jumbledscript/JS_explanation.webp",
-        "position": "fourth",
-        "alt": {
-          "en": "Jumbled Script explanation page",
-          "nl": "Jumbled Script uitlegpagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/jumbledscript/JS_spread3.webp",
-        "position": "fifth",
-        "alt": {
-          "en": "Jumbled Script third book spread",
-          "nl": "Jumbled Script derde boekpagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/jumbledscript/JS_poster2.webp",
-        "position": "first",
-        "alt": {
-          "en": "Jumbled Script second poster",
-          "nl": "Jumbled Script tweede poster"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/jumbledscript/JS_index.webp",
-        "position": "second",
-        "alt": {
-          "en": "Jumbled Script index page",
-          "nl": "Jumbled Script indexpagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/jumbledscript/JS_poster3.webp",
-        "position": "third",
-        "alt": {
-          "en": "Jumbled Script third poster",
-          "nl": "Jumbled Script derde poster"
-        }
-      }
-    ]
-  },
-  {
-    "id": "eopa",
-    "title": "ENCYCLOPEDIA OF PHONETIC ALPHABETS",
-    "cover": "/images/eopa/EOPA_hero.webp",
-    "titleLines": [
-      "ENCYCLOPEDIA OF PHONETIC ALPHABETS"
-    ],
-    "video": {
-      "mp4": "/images/eopa/EOPA_video.mp4",
-      "webm": "/images/eopa/EOPA_video.webm"
-    },
-    "description": {
-      "en": [
-        "EOPA is my master's project investigating phonetic alphabets. It brings together a collection of 51 different phonetic alphabets and more than 3,700 individual graphemes. The project combines editorial design, typography and research in a three-part book series.",
-        "The series consists of an encyclopedia containing all 51 alphabets and their contextual information, alongside two catalogues documenting all individual vowels and consonants.",
-        "Together, the three books form a source of information and inspiration for anyone interested in phonetic alphabets and typography. Each alphabet is documented through information such as its inventor, origin, reach and usage, and purpose, while each grapheme is accompanied by a classification system and relevant linguistic information."
-      ],
-      "nl": [
-        "EOPA is mijn masterproject waarin ik onderzoek doe naar fonetische alfabetten. Het brengt een verzameling van 51 verschillende fonetische alfabetten en meer dan 3.700 individuele grafemen samen. Het project combineert redactioneel ontwerp, typografie en onderzoek in een driedelige boekenreeks.",
-        "De reeks bestaat uit een encyclopedie met alle 51 alfabetten en hun contextuele informatie, aangevuld met twee catalogi waarin alle individuele klinkers en medeklinkers worden gedocumenteerd.",
-        "Samen vormen de drie boeken een bron van informatie en inspiratie voor iedereen die geïnteresseerd is in fonetische alfabetten en typografie. Elk alfabet wordt beschreven aan de hand van informatie zoals uitvinder, oorsprong, bereik en gebruik, en doel. Elk grafeem wordt daarnaast voorzien van een classificatiesysteem en relevante taalkundige informatie."
-      ]
-    },
-    "year": "2025",
-    "downloadPdf": {
-      "href": "/EOPA_thesis_GielBoogaerts.pdf",
-      "label": {
-        "en": "Thesis",
-        "nl": "Thesis downloaden"
-      }
-    },
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Encyclopedia",
-            "nl": "Encyclopedie"
-          },
-          {
-            "en": "Catalogues",
-            "nl": "Catalogi"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Editorial",
-            "nl": "Editoriaal"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "Research",
-            "nl": "Onderzoek"
-          },
-          {
-            "en": "176 x 250mm",
-            "nl": "176 x 250mm"
-          },
-          {
-            "en": "Outside of the book",
-            "nl": "Buitenkant van het boek"
-          }
-        ]
-      }
-    },
-    "media": [
-      {
-        "type": "image",
-        "src": "/images/eopa/EOPA_hero.webp",
-        "position": "first",
-        "alt": {
-          "en": "Encyclopedia of Phonetic Alphabets cover",
-          "nl": "Encyclopedie van Fonetische Alfabetten omslag"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/EOPA_cover.webp",
-        "position": "second",
-        "alt": {
-          "en": "Encyclopedia of Phonetic Alphabets cover",
-          "nl": "Encyclopedie van Fonetische Alfabetten omslag"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/EOPA_content.webp",
-        "position": "third",
-        "alt": {
-          "en": "Encyclopedia of Phonetic Alphabets content page",
-          "nl": "Encyclopedie van Fonetische Alfabetten inhoudspagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/EOPA_spread1.webp",
-        "position": "fourth",
-        "alt": {
-          "en": "Encyclopedia of Phonetic Alphabets first spread",
-          "nl": "Encyclopedie van Fonetische Alfabetten eerste spread"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/EOPA_spread2.webp",
-        "position": "fifth",
-        "alt": {
-          "en": "Encyclopedia of Phonetic Alphabets second spread",
-          "nl": "Encyclopedie van Fonetische Alfabetten tweede spread"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/EOPA_spread3.webp",
-        "position": "first",
-        "alt": {
-          "en": "Encyclopedia of Phonetic Alphabets third spread",
-          "nl": "Encyclopedie van Fonetische Alfabetten derde spread"
-        }
-      },
-      {
-        "type": "video",
-        "sources": {
-          "mp4": "/images/eopa/COC_video.mp4",
-          "webm": "/images/eopa/COC_video.webm"
-        },
-        "position": "second"
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/COC_cover.webp",
-        "position": "third",
-        "alt": {
-          "en": "Catalogue of Characters cover",
-          "nl": "Catalogus van Tekens omslag"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/COC_content.webp",
-        "position": "fourth",
-        "alt": {
-          "en": "Catalogue of Characters content page",
-          "nl": "Catalogus van Tekens inhoudspagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/COC_spread.webp",
-        "position": "fifth",
-        "alt": {
-          "en": "Catalogue of Characters spread",
-          "nl": "Catalogus van Tekens spread"
-        }
-      },
-      {
-        "type": "video",
-        "sources": {
-          "mp4": "/images/eopa/COV_video.mp4",
-          "webm": "/images/eopa/COV_video.webm"
-        },
-        "position": "first"
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/COV_cover.webp",
-        "position": "second",
-        "alt": {
-          "en": "Catalogue of Voices cover",
-          "nl": "Catalogus van Stemmen omslag"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/COV_content.webp",
-        "position": "third",
-        "alt": {
-          "en": "Catalogue of Voices content page",
-          "nl": "Catalogus van Stemmen inhoudspagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/eopa/COV_spread.webp",
-        "position": "fourth",
-        "alt": {
-          "en": "Catalogue of Voices spread",
-          "nl": "Catalogus van Stemmen spread"
-        }
-      }
-    ]
-  },
-  {
     "id": "typeinterplay",
     "title": "TYPE-INTER-PLAY",
     "cover": "/images/typeinterplay/TIP_hero.webp",
     "titleLines": [
       "TYPE-INTER-PLAY"
     ],
-    "video": {
-      "mp4": "/images/typeinterplay/TIP_video.mp4",
-      "webm": "/images/typeinterplay/TIP_video.webm"
-    },
     "description": {
       "en": [
         "Type-Inter-Play explores an alternative navigation system within a printed publication, connecting the table of contents, main content, and keyword and image index. It investigates how typography and graphic design can actively guide readers through editorial content.",
@@ -495,62 +17,28 @@
       ]
     },
     "year": "2024",
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Book",
-            "nl": "Boek"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Editorial",
-            "nl": "Editoriaal"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "Navigation",
-            "nl": "Navigatie"
-          },
-          {
-            "en": "210 x 297mm",
-            "nl": "210 x 297mm"
-          },
-          {
-            "en": "Outside of the book",
-            "nl": "Buitenkant van het boek"
-          }
-        ]
-      }
-    },
+    "tag": "EDITORIAL",
+    "context": { "en": "academic project", "nl": "academisch project" },
+    "role": { "en": "concept & design", "nl": "concept & ontwerp" },
     "media": [
       {
         "type": "image",
         "src": "/images/typeinterplay/TIP_hero.webp",
-        "position": "first",
         "alt": {
           "en": "Type-Interplay cover",
           "nl": "Type-Interplay omslag"
         }
       },
       {
+        "type": "video",
+        "sources": {
+          "mp4": "/images/typeinterplay/TIP_video.mp4",
+          "webm": "/images/typeinterplay/TIP_video.webm"
+        }
+      },
+      {
         "type": "image",
         "src": "/images/typeinterplay/TIP_titlepage.webp",
-        "position": "second",
         "alt": {
           "en": "Type-Interplay title page",
           "nl": "Type-Interplay titelpagina"
@@ -559,7 +47,6 @@
       {
         "type": "image",
         "src": "/images/typeinterplay/TIP_content.webp",
-        "position": "third",
         "alt": {
           "en": "Type-Interplay content page",
           "nl": "Type-Interplay inhoudspagina"
@@ -568,7 +55,6 @@
       {
         "type": "image",
         "src": "/images/typeinterplay/TIP_spread1.webp",
-        "position": "fourth",
         "alt": {
           "en": "Type-Interplay first spread",
           "nl": "Type-Interplay eerste spread"
@@ -577,7 +63,6 @@
       {
         "type": "image",
         "src": "/images/typeinterplay/TIP_spread2.webp",
-        "position": "fifth",
         "alt": {
           "en": "Type-Interplay second spread",
           "nl": "Type-Interplay tweede spread"
@@ -586,7 +71,6 @@
       {
         "type": "image",
         "src": "/images/typeinterplay/TIP_keywords.webp",
-        "position": "first",
         "alt": {
           "en": "Type-Interplay keyword index on book edge",
           "nl": "Type-Interplay trefwoordenregister op boekrand"
@@ -595,322 +79,9 @@
       {
         "type": "image",
         "src": "/images/typeinterplay/TIP_images.webp",
-        "position": "second",
         "alt": {
           "en": "Type-Interplay image index",
           "nl": "Type-Interplay beeldenregister"
-        }
-      }
-    ]
-  },
-  {
-    "id": "virgajesse",
-    "title": "VIRGA JESSE",
-    "cover": "/images/virgajesse/VG_hero.webp",
-    "titleLines": [
-      "VIRGA JESSE"
-    ],
-    "video": {
-      "mp4": "/images/virgajesse/VG_video.mp4",
-      "webm": "/images/virgajesse/VG_video.webm"
-    },
-    "description": {
-      "en": [
-        "Editorial identity created for the honorary exhibition of Rik Rappoort during the Virga Jesse Festivities. The project includes a magazine, booklet and poster, where I was responsible for the booklet.",
-        "The magazine traces Rik Rappoort's life and career through a selection of his work, while the accompanying booklet brings together personal quotes and memories from colleagues, former students and friends. The poster was designed as the public announcement for the exhibition."
-      ],
-      "nl": [
-        "Redactionele identiteit voor de eretentoonstelling van Rik Rappoort tijdens de Virga Jessefeesten. Het project omvat een magazine, boekje en poster, waar ik verantwoordelijk was voor het boekje.",
-        "Het magazine brengt het leven en de carrière van Rik Rappoort in beeld aan de hand van een selectie van zijn werk. Het begeleidende boekje verzamelt persoonlijke citaten en herinneringen van collega's, voormalige studenten en vrienden. De poster werd ontworpen als publieke aankondiging van de tentoonstelling."
-      ]
-    },
-    "year": "2024",
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Magazine",
-            "nl": "Magazine"
-          },
-          {
-            "en": "Booklet",
-            "nl": "Boekje"
-          },
-          {
-            "en": "Poster",
-            "nl": "Poster"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Editorial",
-            "nl": "Redactioneel"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "Group Project",
-            "nl": "Groepsproject"
-          },
-          {
-            "en": "Client",
-            "nl": "Klant"
-          },
-          {
-            "en": "125 x 260mm",
-            "nl": "125 x 260mm"
-          }
-        ]
-      }
-    },
-    "media": [
-      {
-        "type": "image",
-        "src": "/images/virgajesse/VG_hero.webp",
-        "position": "first",
-        "alt": {
-          "en": "Virga Jesse hommages booklet",
-          "nl": "Virga Jesse hommages boekje"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/virgajesse/VG_spread1.webp",
-        "position": "second",
-        "alt": {
-          "en": "Virga Jesse hommages first spread",
-          "nl": "Virga Jesse hommages eerste spread"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/virgajesse/VG_spread2.webp",
-        "position": "third",
-        "alt": {
-          "en": "Virga Jesse hommages second spread",
-          "nl": "Virga Jesse hommages tweede spread"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/virgajesse/VG_poster.webp",
-        "position": "fourth",
-        "alt": {
-          "en": "Virga Jesse poster",
-          "nl": "Virga Jesse poster"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/virgajesse/VG_publicatie.webp",
-        "position": "fifth",
-        "alt": {
-          "en": "Virga Jesse full publication set",
-          "nl": "Virga Jesse volledige publicatieset"
-        }
-      }
-    ]
-  },
-  {
-    "id": "enzomari",
-    "title": "ENZO MARI",
-    "cover": "/images/enzomari/EM_poster2.webp",
-    "titleLines": [
-      "ENZO MARI"
-    ],
-    "description": {
-      "en": [
-        "Poster series with invitation for the Enzo Mari exhibition at C-Mine. Inspired by Mari's philosophy of design and visual communication."
-      ],
-      "nl": [
-        "Posterreeks met uitnodiging voor de Enzo Mari-tentoonstelling in C-Mine. Geïnspireerd door Mari's ontwerpfilosofie en visuele communicatie."
-      ]
-    },
-    "year": "2022",
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Poster",
-            "nl": "Poster"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Graphic",
-            "nl": "Grafisch"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "Exhibition",
-            "nl": "Tentoonstelling"
-          },
-          {
-            "en": "297 x 420mm",
-            "nl": "297 x 420mm"
-          }
-        ]
-      }
-    },
-    "media": [
-      {
-        "type": "image",
-        "src": "/images/enzomari/EM_poster1.webp",
-        "position": "first",
-        "alt": {
-          "en": "Enzo Mari first poster",
-          "nl": "Enzo Mari eerste poster"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/enzomari/EM_poster2.webp",
-        "position": "second",
-        "alt": {
-          "en": "Enzo Mari second poster",
-          "nl": "Enzo Mari tweede poster"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/enzomari/EM_poster3.webp",
-        "position": "third",
-        "alt": {
-          "en": "Enzo Mari third poster",
-          "nl": "Enzo Mari derde poster"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/enzomari/EM_invite.webp",
-        "position": "fourth",
-        "alt": {
-          "en": "Enzo Mari exhibition invite",
-          "nl": "Enzo Mari tentoonstelling uitnodiging"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/enzomari/EM_poster&invite.webp",
-        "position": "fifth",
-        "alt": {
-          "en": "Enzo Mari poster and invite together",
-          "nl": "Enzo Mari poster en uitnodiging samen"
-        }
-      }
-    ]
-  },
-  {
-    "id": "archetype",
-    "title": "ARCHETYPE",
-    "cover": "/images/archetype/ARCH_hero.webp",
-    "titleLines": [
-      "ARCHETYPE"
-    ],
-    "video": {
-      "mp4": "/images/archetype/ARCH_video.mp4",
-      "webm": "/images/archetype/ARCH_video.webm"
-    },
-    "description": {
-      "en": [
-        "Booklet exploring the hierarchy and ordering of textual information. The project focuses on creating clarity through typography and information design.",
-        "The booklet orders words from a source text according to their popularity on Google Trends at a specific point in time. Within this classification, the words are ordered from longest to shortest, creating a reverse-pyramid structure that translates the data into a clear visual hierarchy."
-      ],
-      "nl": [
-        "Redactioneel boekje dat de hiërarchie en ordening van tekstuele informatie onderzoekt. Het project focust op het creëren van helderheid door middel van typografie en informatieontwerp.",
-        "Het boekje ordent woorden uit een brontekst op basis van hun populariteit op Google Trends op een bepaald moment. Binnen deze classificatie worden de woorden van lang naar kort geordend, waardoor een omgekeerde piramidestructuur ontstaat die de gegevens vertaalt naar een duidelijke visuele hiërarchie."
-      ]
-    },
-    "year": "2022",
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Booklet",
-            "nl": "Boekje"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Editorial",
-            "nl": "Editoriaal"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "Information Design",
-            "nl": "Informatie Ontwerp"
-          },
-          {
-            "en": "100 x 210mm",
-            "nl": "100 x 210mm"
-          }
-        ]
-      }
-    },
-    "media": [
-      {
-        "type": "image",
-        "src": "/images/archetype/ARCH_hero.webp",
-        "position": "first",
-        "alt": {
-          "en": "Archetype second spread",
-          "nl": "Archetype tweede spread"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/archetype/ARCH_spread1.webp",
-        "position": "second",
-        "alt": {
-          "en": "Archetype cover",
-          "nl": "Archetype omslag"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/archetype/ARCH_spread2.webp",
-        "position": "third",
-        "alt": {
-          "en": "Archetype first spread",
-          "nl": "Archetype eerste spread"
         }
       }
     ]
@@ -942,56 +113,13 @@
         "nl": "Website"
       }
     },
-    "git": {
-      "href": "https://github.com/GielBoogaertsPXL/phoneticalphabetarchive",
-      "label": {
-        "en": "Git",
-        "nl": "Git"
-      }
-    },
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Development",
-          "nl": "Development"
-        },
-        "items": [
-          {
-            "en": "Website",
-            "nl": "Website"
-          },
-          {
-            "en": "Vue.js",
-            "nl": "Vue.js"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "UI Design",
-            "nl": "UI Design"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "Digital Encyclopedia",
-            "nl": "Digital Encyclopedia"
-          }
-        ]
-      }
-    },
+    "tag": "WEBDESIGN",
+    "context": { "en": "academic project", "nl": "academisch project" },
+    "role": { "en": "concept & design", "nl": "concept & ontwerp" },
     "media": [
       {
         "type": "image",
         "src": "/images/phoneticalphabet/PAA_hero.webp",
-        "position": "first",
         "alt": {
           "en": "Phonetic Alphabet Archive homepage",
           "nl": "Fonetisch Alfabet Archief homepage"
@@ -1000,7 +128,6 @@
       {
         "type": "image",
         "src": "/images/phoneticalphabet/PAA_home1.webp",
-        "position": "second",
         "alt": {
           "en": "Phonetic Alphabet Archive homepage",
           "nl": "Fonetisch Alfabet Archief homepage"
@@ -1009,7 +136,6 @@
       {
         "type": "image",
         "src": "/images/phoneticalphabet/PAA_home2.webp",
-        "position": "third",
         "alt": {
           "en": "Phonetic Alphabet Archive homepage detail",
           "nl": "Fonetisch Alfabet Archief homepage detail"
@@ -1018,7 +144,6 @@
       {
         "type": "image",
         "src": "/images/phoneticalphabet/PAA_detail1.webp",
-        "position": "fourth",
         "alt": {
           "en": "Phonetic Alphabet Archive detail page",
           "nl": "Fonetisch Alfabet Archief detailpagina"
@@ -1027,7 +152,6 @@
       {
         "type": "image",
         "src": "/images/phoneticalphabet/PAA_detail2.webp",
-        "position": "fifth",
         "alt": {
           "en": "Phonetic Alphabet Archive character overview",
           "nl": "Fonetisch Alfabet Archief tekenoverzicht"
@@ -1036,7 +160,6 @@
       {
         "type": "image",
         "src": "/images/phoneticalphabet/PAA_detail3.webp",
-        "position": "first",
         "alt": {
           "en": "Phonetic Alphabet Archive character detail",
           "nl": "Fonetisch Alfabet Archief tekendetail"
@@ -1045,136 +168,9 @@
       {
         "type": "image",
         "src": "/images/phoneticalphabet/PAA_detail4.webp",
-        "position": "second",
         "alt": {
           "en": "Phonetic Alphabet Archive additional detail",
           "nl": "Fonetisch Alfabet Archief extra detail"
-        }
-      }
-    ]
-  },
-  {
-    "id": "immohabits",
-    "title": "IMMOHABITS",
-    "cover": "/images/immohabits/IH_home1.webp",
-    "titleLines": [
-      "IMMOHABITS"
-    ],
-    "description": {
-      "en": [
-        "Collaborative rebranding and web development project for a real estate description generator. Users upload images of a property and provide additional information, after which the platform generates a complete report. The project involved redesigning both the main website and the client dashboard. My contribution focused on interface design and front-end development.",
-        "The redesign aimed to create a clear and intuitive interface that guides users through the process, from uploading property images and entering information to reviewing the generated report."
-      ],
-      "nl": [
-        "Gezamenlijk rebranding- en webontwikkelingsproject voor een platform dat vastgoedbeschrijvingen genereert. Gebruikers uploaden foto's van een pand en voegen aanvullende informatie toe, waarna het platform een volledig rapport genereert. Het project omvatte de herontwerp van zowel de hoofdwebsite als het klantendashboard. Mijn bijdrage lag bij interfaceontwerp en front-end development.",
-        "De redesign focust op een duidelijke en intuïtieve interface die gebruikers begeleidt door het volledige proces, van het uploaden van vastgoedfoto's en invoeren van informatie tot het bekijken van het gegenereerde rapport."
-      ]
-    },
-    "year": "2026",
-    "link": {
-      "href": "https://immohabits09.netlify.app",
-      "label": {
-        "en": "Website",
-        "nl": "Website"
-      }
-    },
-    "git": {
-      "href": "https://github.com/GielBoogaertsPXL/immohabits",
-      "label": {
-        "en": "Git",
-        "nl": "Git"
-      }
-    },
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Development",
-          "nl": "Development"
-        },
-        "items": [
-          {
-            "en": "Website",
-            "nl": "Website"
-          },
-          {
-            "en": "Dashboard",
-            "nl": "Dashboard"
-          },
-          {
-            "en": "Vue.js",
-            "nl": "Vue.js"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "UI Design",
-            "nl": "UI Design"
-          },
-          {
-            "en": "Branding",
-            "nl": "Huisstijl"
-          },
-          {
-            "en": "Group Project",
-            "nl": "Groepsproject"
-          },
-          {
-            "en": "Client",
-            "nl": "Klant"
-          }
-        ]
-      }
-    },
-    "media": [
-      {
-        "type": "image",
-        "src": "/images/immohabits/IH_home1.webp",
-        "position": "first",
-        "alt": {
-          "en": "Immohabits homepage",
-          "nl": "Immohabits home pagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/immohabits/IH_home2.webp",
-        "position": "second",
-        "alt": {
-          "en": "Immohabits homepage",
-          "nl": "Immohabits home pagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/immohabits/IH_login.webp",
-        "position": "third",
-        "alt": {
-          "en": "Immohabits login page",
-          "nl": "Immohabits login pagina"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/immohabits/IH_dashboard.webp",
-        "position": "fourth",
-        "alt": {
-          "en": "Immohabits dashboard",
-          "nl": "Immohabits dashboard"
-        }
-      },
-      {
-        "type": "image",
-        "src": "/images/immohabits/IH_estate.webp",
-        "position": "first",
-        "alt": {
-          "en": "Immohabits estate overview",
-          "nl": "Immohabits pand overzicht"
         }
       }
     ]
@@ -1186,10 +182,6 @@
     "titleLines": [
       "HYBRID PUBLISHING"
     ],
-    "video": {
-      "mp4": "/images/hybridpublishing/HP_video.mp4",
-      "webm": "/images/hybridpublishing/HP_video.webm"
-    },
     "description": {
       "en": [
         "Collaborative publication with concert photographer Senne Houben, created as part of the graduation project for 'Book & Type'. The book explores hybrid editorial structures and two reading directions, drawing its concept from music records and concert photography.",
@@ -1202,62 +194,28 @@
       ]
     },
     "year": "2026",
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Book",
-            "nl": "Boek"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Editorial",
-            "nl": "Editoriaal"
-          },
-          {
-            "en": "Concert Photography",
-            "nl": "Concert Fotografie"
-          },
-          {
-            "en": "Image & Text",
-            "nl": "Beeld & Tekst"
-          },
-          {
-            "en": "210 x 210mm",
-            "nl": "210 x 210mm"
-          },
-          {
-            "en": "166 pages",
-            "nl": "166 pagina's"
-          }
-        ]
-      }
-    },
+    "tag": "EDITORIAL",
+    "context": { "en": "academic project", "nl": "academisch project" },
+    "role": { "en": "concept & design", "nl": "concept & ontwerp" },
     "media": [
       {
         "type": "image",
         "src": "/images/hybridpublishing/HP_hero.webp",
-        "position": "first",
         "alt": {
           "en": "Book cover",
           "nl": "Boek cover"
         }
       },
       {
+        "type": "video",
+        "sources": {
+          "mp4": "/images/hybridpublishing/HP_video.mp4",
+          "webm": "/images/hybridpublishing/HP_video.webm"
+        }
+      },
+      {
         "type": "image",
         "src": "/images/hybridpublishing/HP_spread1.webp",
-        "position": "second",
         "alt": {
           "en": "Book spread",
           "nl": "Boek spread"
@@ -1266,7 +224,6 @@
       {
         "type": "image",
         "src": "/images/hybridpublishing/HP_spread2.webp",
-        "position": "third",
         "alt": {
           "en": "Book spread",
           "nl": "Boek spread"
@@ -1275,7 +232,6 @@
       {
         "type": "image",
         "src": "/images/hybridpublishing/HP_spread3.webp",
-        "position": "fourth",
         "alt": {
           "en": "Book spread",
           "nl": "Boek spread"
@@ -1284,7 +240,6 @@
       {
         "type": "image",
         "src": "/images/hybridpublishing/HP_spread4.webp",
-        "position": "fifth",
         "alt": {
           "en": "Book spread",
           "nl": "Boek spread"
@@ -1293,7 +248,6 @@
       {
         "type": "image",
         "src": "/images/hybridpublishing/HP_spread5.webp",
-        "position": "first",
         "alt": {
           "en": "Book spread",
           "nl": "Boek spread"
@@ -1302,7 +256,6 @@
       {
         "type": "image",
         "src": "/images/hybridpublishing/HP_spread6.webp",
-        "position": "second",
         "alt": {
           "en": "Book spread",
           "nl": "Boek spread"
@@ -1311,7 +264,6 @@
       {
         "type": "image",
         "src": "/images/hybridpublishing/HP_spread7.webp",
-        "position": "third",
         "alt": {
           "en": "Book spread",
           "nl": "Boek spread"
@@ -1320,7 +272,6 @@
       {
         "type": "image",
         "src": "/images/hybridpublishing/HP_spread8.webp",
-        "position": "fourth",
         "alt": {
           "en": "Book spread",
           "nl": "Boek spread"
@@ -1329,90 +280,402 @@
     ]
   },
   {
-    "id": "pasters",
-    "title": "PASTERS",
-    "cover": "/images/pasters/PASTER_hero.webp",
+    "id": "microtype",
+    "title": "MICROTYPE",
+    "cover": "/images/microtype/MT_hero.webp",
     "titleLines": [
-      "PASTERS"
+      "MICROTYPE"
     ],
     "description": {
       "en": [
-        "Series of typographic posters based on EOPA. The designs translate linguistic information into visual compositions."
+        "Microtype is an editorial design project exploring the relationship between a booklet and its accompanying poster. It investigates how typography can guide navigation between two interconnected printed formats.",
+        "Based on the article 'Had de koning schoenmaat 49?' by Martin Majoor, the project connects the main content in the form of a booklet with an addendum presented on the poster.",
+        "Each chapter was reduced to its initials, which became the main navigational elements throughout the publication. A distinction between the front and back of the poster is created through solid and outlined initials. The poster can also be folded to function as a second booklet."
       ],
       "nl": [
-        "Reeks typografische posters gebaseerd op EOPA. De ontwerpen vertalen taalkundige informatie naar visuele composities."
+        "Microtype is een redactioneel ontwerpproject dat de relatie onderzoekt tussen een boekje en de bijhorende poster. Het project verkent hoe typografie kan dienen als navigatiemiddel tussen twee verbonden drukwerken.",
+        "Het project is gebaseerd op het artikel 'Had de koning schoenmaat 49?' van Martin Majoor en verbindt de hoofdinhoud in de vorm van een boekje met een addendum dat op de poster wordt geplaatst.",
+        "Elk hoofdstuk werd teruggebracht tot de initialen, die als belangrijkste navigatie-elementen doorheen de publicatie worden gebruikt. Een onderscheid tussen de voor- en achterkant van de poster wordt gemaakt aan de hand van volle en open initialen. De poster kan bovendien worden gevouwen en zo functioneren als een tweede boekje."
       ]
     },
-    "year": "2026",
-    "tags": {
-      "medium": {
-        "title": {
-          "en": "Print",
-          "nl": "Print"
-        },
-        "items": [
-          {
-            "en": "Posters",
-            "nl": "Posters"
-          }
-        ]
-      },
-      "design": {
-        "title": {
-          "en": "Design",
-          "nl": "Ontwerp"
-        },
-        "items": [
-          {
-            "en": "Graphic",
-            "nl": "Grafisch"
-          },
-          {
-            "en": "Typography",
-            "nl": "Typografie"
-          },
-          {
-            "en": "70 x 100mm",
-            "nl": "70 x 100mm"
-          }
-        ]
-      }
-    },
+    "year": "2022",
+    "tag": "EDITORIAL",
+    "context": { "en": "academic project", "nl": "academisch project" },
+    "role": { "en": "concept & design", "nl": "concept & ontwerp" },
     "media": [
       {
         "type": "image",
-        "src": "/images/pasters/PASTER_hero.webp",
-        "position": "first",
+        "src": "/images/microtype/MT_hero.webp",
         "alt": {
-          "en": "Pasters hero",
-          "nl": "Pasters hero"
+          "en": "Microtype booklet cover",
+          "nl": "Microtype boekje omslag"
+        }
+      },
+      {
+        "type": "video",
+        "sources": {
+          "mp4": "/images/microtype/MT_video.mp4",
+          "webm": "/images/microtype/MT_video.webm"
         }
       },
       {
         "type": "image",
-        "src": "/images/pasters/PASTER_1.webp",
-        "position": "second",
+        "src": "/images/microtype/MT_booklet&poster1.webp",
         "alt": {
-          "en": "Pasters poster 1",
-          "nl": "Pasters poster 1"
+          "en": "Microtype booklet and poster side by side",
+          "nl": "Microtype boekje en poster naast elkaar"
         }
       },
       {
         "type": "image",
-        "src": "/images/pasters/PASTER_2.webp",
-        "position": "third",
+        "src": "/images/microtype/MT_spread1.webp",
         "alt": {
-          "en": "Pasters poster 2",
-          "nl": "Pasters poster 2"
+          "en": "Microtype inner spread",
+          "nl": "Microtype binnenpagina"
         }
       },
       {
         "type": "image",
-        "src": "/images/pasters/PASTER_3.webp",
-        "position": "fourth",
+        "src": "/images/microtype/MT_booklet&poster2.webp",
         "alt": {
-          "en": "Pasters poster 3",
-          "nl": "Pasters poster 3"
+          "en": "Microtype booklet and poster detail",
+          "nl": "Microtype boekje en poster detail"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/microtype/MT_poster.webp",
+        "alt": {
+          "en": "Microtype poster",
+          "nl": "Microtype poster"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/microtype/MT_spread2.webp",
+        "alt": {
+          "en": "Microtype second inner spread",
+          "nl": "Microtype tweede binnenpagina"
+        }
+      }
+    ]
+  },
+  {
+    "id": "eopa",
+    "title": "EOPA",
+    "cover": "/images/eopa/EOPA_hero.webp",
+    "titleLines": [
+      "ENCYCLOPEDIA OF PHONETIC ALPHABETS"
+    ],
+    "description": {
+      "en": [
+        "EOPA is my master's project investigating phonetic alphabets. It brings together a collection of 51 different phonetic alphabets and more than 3,700 individual graphemes. The project combines editorial design, typography and research in a three-part book series.",
+        "The series consists of an encyclopedia containing all 51 alphabets and their contextual information, alongside two catalogues documenting all individual vowels and consonants.",
+        "Together, the three books form a source of information and inspiration for anyone interested in phonetic alphabets and typography. Each alphabet is documented through information such as its inventor, origin, reach and usage, and purpose, while each grapheme is accompanied by a classification system and relevant linguistic information."
+      ],
+      "nl": [
+        "EOPA is mijn masterproject waarin ik onderzoek doe naar fonetische alfabetten. Het brengt een verzameling van 51 verschillende fonetische alfabetten en meer dan 3.700 individuele grafemen samen. Het project combineert redactioneel ontwerp, typografie en onderzoek in een driedelige boekenreeks.",
+        "De reeks bestaat uit een encyclopedie met alle 51 alfabetten en hun contextuele informatie, aangevuld met twee catalogi waarin alle individuele klinkers en medeklinkers worden gedocumenteerd.",
+        "Samen vormen de drie boeken een bron van informatie en inspiratie voor iedereen die geïnteresseerd is in fonetische alfabetten en typografie. Elk alfabet wordt beschreven aan de hand van informatie zoals uitvinder, oorsprong, bereik en gebruik, en doel. Elk grafeem wordt daarnaast voorzien van een classificatiesysteem en relevante taalkundige informatie."
+      ]
+    },
+    "year": "2025",
+    "downloadPdf": {
+      "href": "/EOPA_thesis_GielBoogaerts.pdf",
+      "label": {
+        "en": "Thesis",
+        "nl": "Thesis downloaden"
+      }
+    },
+    "tag": "EDITORIAL",
+    "context": { "en": "academic project", "nl": "academisch project" },
+    "role": { "en": "concept & design", "nl": "concept & ontwerp" },
+    "media": [
+      {
+        "type": "image",
+        "src": "/images/eopa/EOPA_hero.webp",
+        "alt": {
+          "en": "Encyclopedia of Phonetic Alphabets cover",
+          "nl": "Encyclopedie van Fonetische Alfabetten omslag"
+        }
+      },
+      {
+        "type": "video",
+        "sources": {
+          "mp4": "/images/eopa/EOPA_video.mp4",
+          "webm": "/images/eopa/EOPA_video.webm"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/EOPA_cover.webp",
+        "alt": {
+          "en": "Encyclopedia of Phonetic Alphabets cover",
+          "nl": "Encyclopedie van Fonetische Alfabetten omslag"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/EOPA_content.webp",
+        "alt": {
+          "en": "Encyclopedia of Phonetic Alphabets content page",
+          "nl": "Encyclopedie van Fonetische Alfabetten inhoudspagina"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/EOPA_spread1.webp",
+        "alt": {
+          "en": "Encyclopedia of Phonetic Alphabets first spread",
+          "nl": "Encyclopedie van Fonetische Alfabetten eerste spread"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/EOPA_spread2.webp",
+        "alt": {
+          "en": "Encyclopedia of Phonetic Alphabets second spread",
+          "nl": "Encyclopedie van Fonetische Alfabetten tweede spread"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/EOPA_spread3.webp",
+        "alt": {
+          "en": "Encyclopedia of Phonetic Alphabets third spread",
+          "nl": "Encyclopedie van Fonetische Alfabetten derde spread"
+        }
+      },
+      {
+        "type": "video",
+        "sources": {
+          "mp4": "/images/eopa/COC_video.mp4",
+          "webm": "/images/eopa/COC_video.webm"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/COC_cover.webp",
+        "alt": {
+          "en": "Catalogue of Characters cover",
+          "nl": "Catalogus van Tekens omslag"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/COC_content.webp",
+        "alt": {
+          "en": "Catalogue of Characters content page",
+          "nl": "Catalogus van Tekens inhoudspagina"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/COC_spread.webp",
+        "alt": {
+          "en": "Catalogue of Characters spread",
+          "nl": "Catalogus van Tekens spread"
+        }
+      },
+      {
+        "type": "video",
+        "sources": {
+          "mp4": "/images/eopa/COV_video.mp4",
+          "webm": "/images/eopa/COV_video.webm"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/COV_cover.webp",
+        "alt": {
+          "en": "Catalogue of Voices cover",
+          "nl": "Catalogus van Stemmen omslag"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/COV_content.webp",
+        "alt": {
+          "en": "Catalogue of Voices content page",
+          "nl": "Catalogus van Stemmen inhoudspagina"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/eopa/COV_spread.webp",
+        "alt": {
+          "en": "Catalogue of Voices spread",
+          "nl": "Catalogus van Stemmen spread"
+        }
+      }
+    ]
+  },
+  {
+    "id": "virgajesse",
+    "title": "VIRGA JESSE",
+    "cover": "/images/virgajesse/VG_hero.webp",
+    "titleLines": [
+      "VIRGA JESSE"
+    ],
+    "description": {
+      "en": [
+        "Editorial identity created for the honorary exhibition of Rik Rappoort during the Virga Jesse Festivities. The project includes a magazine, booklet and poster, where I was responsible for the booklet.",
+        "The magazine traces Rik Rappoort's life and career through a selection of his work, while the accompanying booklet brings together personal quotes and memories from colleagues, former students and friends. The poster was designed as the public announcement for the exhibition."
+      ],
+      "nl": [
+        "Redactionele identiteit voor de eretentoonstelling van Rik Rappoort tijdens de Virga Jessefeesten. Het project omvat een magazine, boekje en poster, waar ik verantwoordelijk was voor het boekje.",
+        "Het magazine brengt het leven en de carrière van Rik Rappoort in beeld aan de hand van een selectie van zijn werk. Het begeleidende boekje verzamelt persoonlijke citaten en herinneringen van collega's, voormalige studenten en vrienden. De poster werd ontworpen als publieke aankondiging van de tentoonstelling."
+      ]
+    },
+    "year": "2024",
+    "tag": "EDITORIAL",
+    "context": { "en": "academic project", "nl": "academisch project" },
+    "role": { "en": "concept & design", "nl": "concept & ontwerp" },
+    "media": [
+      {
+        "type": "image",
+        "src": "/images/virgajesse/VG_hero.webp",
+        "alt": {
+          "en": "Virga Jesse hommages booklet",
+          "nl": "Virga Jesse hommages boekje"
+        }
+      },
+      {
+        "type": "video",
+        "sources": {
+          "mp4": "/images/virgajesse/VG_video.mp4",
+          "webm": "/images/virgajesse/VG_video.webm"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/virgajesse/VG_spread1.webp",
+        "alt": {
+          "en": "Virga Jesse hommages first spread",
+          "nl": "Virga Jesse hommages eerste spread"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/virgajesse/VG_spread2.webp",
+        "alt": {
+          "en": "Virga Jesse hommages second spread",
+          "nl": "Virga Jesse hommages tweede spread"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/virgajesse/VG_poster.webp",
+        "alt": {
+          "en": "Virga Jesse poster",
+          "nl": "Virga Jesse poster"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/virgajesse/VG_publicatie.webp",
+        "alt": {
+          "en": "Virga Jesse full publication set",
+          "nl": "Virga Jesse volledige publicatieset"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jumbledscript",
+    "title": "JUMBLED SCRIPT",
+    "cover": "/images/jumbledscript/JS_hero.webp",
+    "titleLines": [
+      "JUMBLED SCRIPT"
+    ],
+    "description": {
+      "en": [
+        "Jumbled Script is my bachelor's graduation project investigating how graphic design can visualise the experience of dyslexia. The project combines typography, graphic design and research in a graphic book and poster series.",
+        "By overlapping characters with similar shapes, I created a visual representation of how letters can become jumbled when reading with dyslexia. The different possible variations of a character and its counterparts are combined into a single abstract form, revealing the underlying similarities between these letters.",
+        "These new shapes were developed into functional typefaces, which were then used to construct semi-unreadable texts by setting so-called dyslexic trigger words in the dyslexic typeface.",
+        "The posters consist of enlarged spreads from the book, extending the visual language of the publication into a larger format."
+      ],
+      "nl": [
+        "Jumbled Script is mijn bachelorproef waarin ik onderzoek hoe grafisch ontwerp de ervaring van dyslexie kan visualiseren. Het project combineert typografie, grafisch ontwerp en onderzoek in een grafisch boek en een reeks posters.",
+        "Door letters met gelijkaardige vormen over elkaar te plaatsen, creëerde ik een visuele weergave van hoe letters tijdens het lezen door elkaar kunnen raken bij dyslexie. De verschillende mogelijke variaties van een letter en haar tegenhangers worden samengebracht in één abstracte vorm, waardoor de onderliggende overeenkomsten tussen deze letters zichtbaar worden.",
+        "Deze nieuwe vormen werden uitgewerkt tot functionele lettertypes, die vervolgens werden gebruikt om semi-onleesbare teksten te creëren door zogenaamde dyslexie-triggerwoorden in het dyslectische lettertype te zetten.",
+        "De posters bestaan uit uitvergrote spreads uit het boek en vertalen zo de visuele taal van de publicatie naar een groter formaat."
+      ]
+    },
+    "year": "2024",
+    "tag": "EDITORIAL",
+    "context": { "en": "academic project", "nl": "academisch project" },
+    "role": { "en": "concept & design", "nl": "concept & ontwerp" },
+    "media": [
+      {
+        "type": "image",
+        "src": "/images/jumbledscript/JS_hero.webp",
+        "alt": {
+          "en": "Jumbled Script book cover",
+          "nl": "Jumbled Script boek omslag"
+        }
+      },
+      {
+        "type": "video",
+        "sources": {
+          "mp4": "/images/jumbledscript/JS_video.mp4",
+          "webm": "/images/jumbledscript/JS_video.webm"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/jumbledscript/JS_spread1.webp",
+        "alt": {
+          "en": "Jumbled Script book spread",
+          "nl": "Jumbled Script boekpagina"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/jumbledscript/JS_poster1.webp",
+        "alt": {
+          "en": "Jumbled Script first poster",
+          "nl": "Jumbled Script eerste poster"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/jumbledscript/JS_explanation.webp",
+        "alt": {
+          "en": "Jumbled Script explanation page",
+          "nl": "Jumbled Script uitlegpagina"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/jumbledscript/JS_spread3.webp",
+        "alt": {
+          "en": "Jumbled Script third book spread",
+          "nl": "Jumbled Script derde boekpagina"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/jumbledscript/JS_poster2.webp",
+        "alt": {
+          "en": "Jumbled Script second poster",
+          "nl": "Jumbled Script tweede poster"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/jumbledscript/JS_index.webp",
+        "alt": {
+          "en": "Jumbled Script index page",
+          "nl": "Jumbled Script indexpagina"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/jumbledscript/JS_poster3.webp",
+        "alt": {
+          "en": "Jumbled Script third poster",
+          "nl": "Jumbled Script derde poster"
         }
       }
     ]

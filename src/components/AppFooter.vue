@@ -1,8 +1,5 @@
 <script setup>
 import { onMounted, onUnmounted, useTemplateRef } from 'vue'
-import { useI18n } from 'vue-i18n'
-
-const { t } = useI18n()
 
 const textEl = useTemplateRef('text')
 
@@ -39,13 +36,11 @@ onUnmounted(() => {
     <div class="links">
       <div class="filler"></div>
       <div>
-        <p class="name">{{ t('footer.contact') }}</p>
         <a href="mailto:info@gielboogaerts.com">info@gielboogaerts.com</a>
       </div>
       <div>
         <a href="https://www.instagram.com/gielboogaerts.studio/" target="_blank">Instagram</a>
         <a href="https://www.linkedin.com/in/giel-boogaerts-581b96224/" target="_blank">LinkedIn</a>
-        <a href="https://github.com/GielBoogaertsPXL" target="_blank">Github</a>
       </div>
 <!--      <div class="privacyPolicy">
         <a href="/privacyPolicy.pdf" download>{{ t('footer.privacy') }}</a>
@@ -59,7 +54,7 @@ onUnmounted(() => {
 <style scoped>
 footer {
   width: 100%;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1rem 0;
 }
 
 .links {
@@ -82,8 +77,8 @@ footer {
   text-align: right;
 }
 
-.name {
-  font: var(--body-regular);
+a {
+  width: fit-content;
 }
 
 @media screen and (max-width: 1100px) {
@@ -96,13 +91,13 @@ footer {
   }
 }
 
-@media screen and (max-width: 650px) {
+@media screen and (max-width: 700px) {
   .links div:nth-child(3) {
-    text-align: right;
+    align-items: flex-end;
   }
 
-  h1 {
-    margin-top: 0.5rem;
+  .links {
+    justify-content: space-between;
   }
 }
 </style>

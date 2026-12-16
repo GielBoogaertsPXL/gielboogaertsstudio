@@ -1,102 +1,360 @@
 <script setup>
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '/scripts/useScrollReveal'
 
 const { t } = useI18n()
 
+const { el: profileEl, visible: profileVisible } = useScrollReveal()
 const { el: p1El, visible: p1Visible } = useScrollReveal()
-const { el: img1EL, visible: img1Visible } = useScrollReveal()
 const { el: p2El, visible: p2Visible } = useScrollReveal()
 const { el: p3El, visible: p3Visible } = useScrollReveal()
-const { el: keywordsEl, visible: keywordsVisible } = useScrollReveal()
 const { el: quoteEl, visible: quoteVisible } = useScrollReveal()
+
+const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total'].map(key => t(`about.keywords.${key}`)))
 </script>
 
 <template>
   <main>
-    <h1>{{ t('about.title') }}</h1>
-    <section>
-      <p ref="p1El" class="scroll-item" :class="{ visible: p1Visible }">
-        {{ t('about.p1') }}
-      </p>
-      <img ref="img1EL" class="scroll-item profile" src="/photo.webp" alt="Giel Boogaerts" :class="{ visible: img1Visible }">
-      <p ref="p2El" class="scroll-item" :class="{ visible: p2Visible }">
-        {{ t('about.p2') }}
-      </p>
-      <p ref="p3El" class="scroll-item" :class="{ visible: p3Visible }">
-        {{ t('about.p3_pre') }}<span>{{ t('about.p3_master') }}</span>{{ t('about.p3_mid') }}<span>{{ t('about.p3_digital') }}</span>{{ t('about.p3_mid2') }}<span>{{ t('about.p3_book') }}</span>{{ t('about.p3_end') }}
-      </p>
-      <div
-          ref="keywordsEl"
-          class="scroll-item keywords"
-          :class="{ visible: keywordsVisible }"
-      >
-       <span class="keyword-label">{{ t('about.keywords_label') }}</span>
 
-        <span
-            v-for="word in t('about.keywords').split(', ')"
-            :key="word"
-            class="keyword"
-        >
-  {{ word }}
-</span>
-      </div>
-      <p ref="quoteEl" class="scroll-item quote" :class="{ visible: quoteVisible }">
-        {{ t('about.quote') }}
-        <span class="quotePerson">{{ t('about.quote_person') }}</span>
-      </p>
+    <!-- PROFILE -->
+
+    <section class="profile-section">
+
+      <figure
+          ref="profileEl"
+          class="profile scroll-item"
+          :class="{ visible: profileVisible }"
+      >
+        <img
+            src="/photo.webp"
+            alt="Giel Boogaerts"
+        />
+
+        <figcaption>
+          <span>GIEL BOOGAERTS / {{ t('about.profile.role') }} /</span>
+          <span class="year">2002</span>
+        </figcaption>
+
+      </figure>
+
     </section>
+
+
+    <!-- EDUCATION -->
+
+    <section class="text-section">
+
+      <p
+          ref="p1El"
+          class="paragraph scroll-item"
+          :class="{ visible: p1Visible }"
+      >
+        <i18n-t keypath="about.education" scope="global"><template #master><em>{{ t('about.educationTerms.master') }}</em></template><template #book><em>{{ t('about.educationTerms.book') }}</em></template><template #digital><em>{{ t('about.educationTerms.digital') }}</em></template></i18n-t>
+      </p>
+
+    </section>
+
+
+    <!-- INTERNSHIPS -->
+
+    <section class="text-section">
+
+      <p
+          ref="p2El"
+          class="paragraph scroll-item"
+          :class="{ visible: p2Visible }"
+      >
+        <i18n-t keypath="about.internships" scope="global"><template #undercast><em>{{ t('about.internshipsTerms.undercast') }}</em></template><template #claes><em>{{ t('about.internshipsTerms.claes') }}</em></template></i18n-t>
+      </p>
+
+    </section>
+
+
+    <!-- DESIGN PHILOSOPHY -->
+
+    <section class="text-section">
+
+      <p
+          ref="p3El"
+          class="paragraph scroll-item"
+          :class="{ visible: p3Visible }"
+      >
+        {{ t('about.philosophy') }}
+      </p>
+
+    </section>
+
+
+    <!-- KEYWORDS -->
+
+    <section class="keywords-section">
+
+      <div class="keywords-sticky">
+
+        <div class="keywords">
+
+          <p
+              v-for="word in keywords"
+              :key="word"
+              class="keyword"
+          >
+            {{ word }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- QUOTE -->
+
+    <section class="quote-section">
+
+      <div
+          ref="quoteEl"
+          class="quote scroll-item"
+          :class="{ visible: quoteVisible }"
+      >
+
+        <p class="paragraph">
+          {{ t('about.quote.text') }}
+        </p>
+
+        <span class="quote-person">
+          {{ t('about.quote.author') }}
+        </span>
+
+      </div>
+
+    </section>
+
   </main>
 </template>
 
 <style scoped>
-h1 {
-  font: var(--headline);
-  color: var(--primary-color);
-  padding-left: 1rem;
-  margin-bottom: 10.5rem;
-  margin-top: 0.5rem;
-}
 
-section {
-  display: flex;
-  flex-direction: column;
-  gap: 30vw;
-  align-items: center;
-  text-align: center;
+/* GENERAL */
+
+main {
+  padding-top: 8vw;
   width: 100%;
-  padding: 3rem 0;
-}
-
-p, div {
-  font: var(--header-2);
   color: var(--dark-color);
 }
 
-p {
-  width: 65%;
+section {
+  width: 100%;
 }
 
-span {
-  font-style: italic;
+p,
+figure {
+  margin: 0;
+}
+
+/* PROFILE */
+
+.profile-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 65vh;
 }
 
 .profile {
-  width: 20%;
+  width: 17.5vw;
+}
+
+.profile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.profile figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+  margin-top: 0.25rem;
+
+  font-size: 1.05vw;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.year {
+  font-weight: 300;
+}
+
+
+/* PARAGRAPHS */
+
+.text-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 33vw;
+}
+
+.paragraph {
+  width: 65%;
+
+  font: var(--header-2);
+  font-size: 2.5vw;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.paragraph em {
+  font-style: italic;
+  font-weight: inherit;
+}
+
+
+/* KEYWORDS SCROLL SECTION */
+
+.keywords-section {
+  margin-top: 25vw;
+  height: 350vh;
+
+  view-timeline-name: --keywords;
+  view-timeline-axis: block;
+}
+
+.keywords-sticky {
+  position: sticky;
+  top: 0;
+
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.keywords {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.keyword {
+  margin: 0;
+
+  font: var(--header-1);
+  font-size: 11.5vw;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+
+
+/* KEYWORDS SCROLL ANIMATION */
+
+@supports (animation-timeline: view()) {
+
+  .keyword {
+    animation: keyword-reveal linear both;
+    animation-timeline: --keywords;
+  }
+
+  .keyword:nth-child(1) {
+    animation-range: contain 0% contain 16%;
+  }
+
+  .keyword:nth-child(2) {
+    animation-range: contain 16% contain 32%;
+  }
+
+  .keyword:nth-child(3) {
+    animation-range: contain 32% contain 48%;
+  }
+
+  .keyword:nth-child(4) {
+    animation-range: contain 48% contain 64%;
+  }
+
+  .keyword:nth-child(5) {
+    animation-range: contain 64% contain 80%;
+  }
+
+}
+
+@keyframes keyword-reveal {
+  from {
+    transform: translateY(50vh);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* FALLBACK FOR UNSUPPORTED BROWSERS */
+
+@supports not (animation-timeline: view()) {
+
+  .keywords-section {
+    height: auto;
+  }
+
+  .keywords-sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+}
+
+
+/* QUOTE */
+
+.quote-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 30vw;
 }
 
 .quote {
-  color: var(--primary-color);
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  align-items: center;
+
+  width: 100%;
+  gap: 3vw;
 }
 
-.quotePerson {
-  color: var(--primary-color);
-  font: var(--header-3);
+.quote-person {
+  font-size: 2vw;
   font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
 }
+
+
+/* SCROLL REVEAL */
 
 .scroll-item {
   opacity: 0;
@@ -107,103 +365,110 @@ span {
   opacity: 1;
 }
 
-.keyword-label {
-  width: 100%;
-  text-align: center;
-  font-style: normal;
-  margin-bottom: 2rem;
-}
 
-.keywords {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 3vw;
-  width: 100%;
-  text-align: left;
-  padding: 0 1rem;
-}
-
-.keyword {
-  font: var(--header-1);
-  white-space: nowrap;
-  font-style: italic;
-}
-
-.keyword:nth-child(2) {
-  margin-left: 15%;
-}
-
-.keyword:nth-child(4) {
-  margin-left: 15%;
-}
-
-.keyword:nth-child(6) {
-  margin-left: 15%;
-}
-
-.keyword:nth-child(7) {
-  margin-left: 35%;
-}
+/* TABLET */
 
 @media screen and (max-width: 1000px) {
- .keyword {
-   font-size: 10vw;
-   width: 100%;
- }
 
-  .keyword:nth-child(2) {
-    margin-left: 15%;
+  .profile {
+    width: 22vw;
   }
 
-  .keyword:nth-child(4) {
-    margin-left: 6%;
+  .profile figcaption {
+    font-size: 1.3vw;
   }
 
-  .keyword:nth-child(5) {
-    margin-left: 57%;
+  .paragraph {
+    width: 75%;
+    font-size: 4vw;
   }
 
-  .keyword:nth-child(6) {
-    margin-left: 0;
+  .quote-person {
+    font-size: 2.5vw;
   }
 
-  .keyword:nth-child(7) {
-    margin-left: 10%;
-  }
 }
 
-@media screen and (max-width: 550px) {
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+
+  .profile-section {
+    min-height: 65vh;
+    margin-top: 14vh;
+  }
+
+  .profile {
+    width: 35vw;
+  }
+
+  .profile figcaption {
+    font-size: 2vw;
+  }
+
+  .text-section {
+    margin-top: 50vh;
+  }
+
+  .paragraph {
+    width: 85%;
+    font-size: 5.2vw;
+  }
+
+  .keywords-section {
+    margin-top: 35vw;
+  }
+
   .keyword {
-    font-size: 2.5rem;
+    font-size: 11.5vw;
   }
+
+  .keywords {
+    padding: 0 0.5rem;
+  }
+
+  .quote-section {
+    margin-top: 35vw;
+    margin-bottom: 45vw;
+  }
+
+  .quote {
+    gap: 5vw;
+  }
+
+  .quote-person {
+    font-size: 3.5vw;
+  }
+
 }
 
-@media screen and (max-width: 500px) {
-  section {
-    gap: 15rem;
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .scroll-item {
+    opacity: 1;
+    transition: none;
   }
+
+  .keyword {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .keywords-section {
+    height: auto;
+  }
+
+  .keywords-sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
 }
 
-@media screen and (max-width: 400px) {
-  .keyword:nth-child(2) {
-    margin-left: 5%;
-  }
-
-  .keyword:nth-child(4) {
-    margin-left: -3%;
-  }
-
-  .keyword:nth-child(5) {
-    margin-left: 50%;
-  }
-
-  .keyword:nth-child(6) {
-    margin-left: 0;
-  }
-
-  .keyword:nth-child(7) {
-    margin-left: 10%;
-  }
-}
 </style>

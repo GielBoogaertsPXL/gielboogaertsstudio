@@ -1,5 +1,13 @@
 <script setup>
-import { onMounted, onUnmounted, useTemplateRef } from 'vue'
+import {
+  ref,
+  onMounted,
+  onUnmounted,
+  useTemplateRef,
+  watch,
+  nextTick
+} from 'vue'
+
 import { useHeroStore } from '@/stores/useHeroStore'
 
 const heroStore = useHeroStore()
@@ -8,57 +16,151 @@ const slides = [
   '/images/typeinterplay/TIP_hero.webp',
   '/images/phoneticalphabet/PAA_hero.webp',
   '/images/hybridpublishing/HP_hero.webp',
-  '/images/jumbledscript/JS_hero.webp',
+  '/images/microtype/MT_hero.webp',
 ]
 
+const introSlides = [...slides].reverse()
+
 const imagesEl = useTemplateRef('images')
+const introEl = useTemplateRef('intro')
+
+const introActive = ref(!heroStore.introPlayed)
+const introStarted = ref(false)
+const imagesReady = ref(false)
 
 let centerObserver
 let topObserver
-let timeoutId
+let disposed = false
 
-const initObservers = () => {
-  // tag sits vertically centered on screen
+
+/* IMAGE LOADING */
+
+async function waitForImages() {
+  await nextTick()
+
+  if (!introEl.value || disposed) return
+
+  const images = Array.from(
+      introEl.value.querySelectorAll('img')
+  )
+
+  await Promise.allSettled(
+      images.map(img => img.decode())
+  )
+
+  if (!disposed) {
+    imagesReady.value = true
+  }
+}
+
+
+/* SCROLL OBSERVERS */
+
+function initObservers() {
+  if (!imagesEl.value || disposed) return
+
   centerObserver = new IntersectionObserver(
       ([entry]) => {
         heroStore.isOnHeroCenter = entry.isIntersecting
       },
       {
         threshold: 0,
-        rootMargin: '-50% 0px -50% 0px',
+        rootMargin: '-50% 0px -50% 0px'
       }
   )
+
   centerObserver.observe(imagesEl.value)
 
-  // menu button sits near the top of the screen
   topObserver = new IntersectionObserver(
       ([entry]) => {
         heroStore.isOnHeroTop = entry.isIntersecting
       },
       {
         threshold: 0,
-        rootMargin: '0px 0px -95% 0px',
+        rootMargin: '0px 0px -95% 0px'
       }
   )
+
   topObserver.observe(imagesEl.value)
 }
 
-onMounted(() => {
-  if (!heroStore.introPlayed) {
-    heroStore.introPlayed = true
 
-    timeoutId = setTimeout(() => {
-      initObservers()
-    }, 3000)
-  } else {
+/* FINISH INTRO */
+
+function finishIntro() {
+  if (!introActive.value || disposed) return
+
+  heroStore.introPlayed = true
+  introActive.value = false
+
+  initObservers()
+}
+
+
+/* START INTRO */
+
+watch(
+    [
+      () => heroStore.tagIntroFinished,
+      imagesReady
+    ],
+    async ([tagFinished, ready]) => {
+
+      if (
+          !tagFinished ||
+          !ready ||
+          !introActive.value ||
+          introStarted.value ||
+          disposed
+      ) return
+
+      await nextTick()
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+
+          if (disposed || !introActive.value) return
+
+          introStarted.value = true
+
+        })
+      })
+    },
+    { flush: 'post' }
+)
+
+
+/* MOUNT */
+
+onMounted(() => {
+
+  if (heroStore.introPlayed) {
+    introActive.value = false
     initObservers()
+    return
   }
+
+  if (
+      window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+      ).matches
+  ) {
+    finishIntro()
+    return
+  }
+
+  waitForImages()
 })
 
+
+/* CLEANUP */
+
 onUnmounted(() => {
-  clearTimeout(timeoutId)
+  disposed = true
+
   centerObserver?.disconnect()
   topObserver?.disconnect()
+
   heroStore.isOnHeroCenter = false
   heroStore.isOnHeroTop = false
 })
@@ -67,9 +169,47 @@ onUnmounted(() => {
 <template>
   <section>
 
-    <!-- SCROLLING IMAGES -->
-    <div ref="images" class="images">
-      <div v-for="src in slides" :key="src" class="slide">
+    <!-- INTRO ANIMATION -->
+
+    <div
+        v-if="introActive"
+        ref="intro"
+        class="intro"
+        :class="{ started: introStarted }"
+        aria-hidden="true"
+    >
+      <div
+          v-for="(src, index) in introSlides"
+          :key="index"
+          class="intro-slide"
+          :style="{
+            '--index': index,
+            zIndex: index
+          }"
+          @animationend.self="
+            index === introSlides.length - 1 && finishIntro()
+          "
+      >
+        <img
+            :src="src"
+            alt=""
+            loading="eager"
+        />
+      </div>
+    </div>
+
+    <!-- NORMAL SCROLLING IMAGES -->
+
+    <div
+        ref="images"
+        class="images"
+        :class="{ 'intro-active': introActive }"
+    >
+      <div
+          v-for="src in slides"
+          :key="src"
+          class="slide"
+      >
         <img :src="src" alt="" />
       </div>
     </div>
@@ -78,14 +218,63 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+
 section {
   position: relative;
   height: calc(v-bind('slides.length') * 100vh);
 }
 
+
+/* INTRO */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.intro-slide {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+}
+
+.intro.started .intro-slide {
+  animation: slide-up 0.70s
+  cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  animation-delay: calc(var(--index) * 0.15s);
+}
+
+.intro-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+
+/* NORMAL SCROLLING */
+
 .images {
   position: absolute;
   inset: 0;
+}
+
+.images.intro-active {
+  visibility: hidden;
 }
 
 .slide {
@@ -97,13 +286,10 @@ section {
 }
 
 .slide img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-h2 {
-  font: var(--headline);
-  color: white;
-}
 </style>

@@ -9,12 +9,8 @@ const urls = [
     '/work/eopa',
     '/work/typeinterplay',
     '/work/virgajesse',
-    '/work/enzomari',
-    '/work/archetype',
     '/work/phoneticalphabet',
     '/work/hybridpublishing',
-    '/work/immohabits',
-    '/work/pasters'
 ]
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

@@ -86,12 +86,12 @@ onMounted(() => {
         <div class="overlay-actions">
           <div class="theme-wrapper">
             <button class="theme-btn" @click="toggleThemePopup">
-              {{ isDark ? 'DARK' : 'LIGHT' }}
+              {{ isDark ? t('nav.dark') : t('nav.light') }}
             </button>
             <Transition name="popup">
               <div class="theme-popup" v-if="themeOpen">
-                <button v-if="!isDark" @click="setTheme('dark')">DARK</button>
-                <button v-if="isDark" @click="setTheme('light')">LIGHT</button>
+                <button v-if="!isDark" @click="setTheme('dark')">{{ t('nav.dark') }}</button>
+                <button v-if="isDark" @click="setTheme('light')">{{ t('nav.light') }}</button>
               </div>
             </Transition>
           </div>
@@ -123,10 +123,12 @@ header {
   z-index: 100;
   display: flex;
   justify-content: flex-end;
+  pointer-events: none;
 }
 
 nav a {
   font: var(--headline);
+  width: fit-content;
 }
 
 .menu-btn {
@@ -135,6 +137,7 @@ nav a {
   cursor: pointer;
   z-index: 200;
   position: relative;
+  pointer-events: auto;
 }
 
 .menu-btn span {
@@ -157,6 +160,7 @@ nav a {
   z-index: 150;
   display: flex;
   justify-content: space-between;
+  pointer-events: auto;
   transition: background-color 0.3s ease;
 }
 
@@ -174,8 +178,8 @@ nav {
   padding: 1rem 1rem;
   align-self: flex-end;
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
 }
 
 .theme-wrapper,
@@ -188,9 +192,15 @@ nav {
   background: none;
   border: none;
   font: var(--headline);
+  letter-spacing: -2%;
   cursor: pointer;
   color: var(--dark-color);
-  font-weight: lighter;
+  font-weight: 300;
+}
+
+.theme-btn {
+  font: var(--header-3);
+  font-weight: 300;
 }
 
 .theme-popup,
@@ -201,7 +211,6 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start; /* Left-align the options */
-  margin-bottom: 0.5rem;
 }
 
 .theme-popup button,
@@ -213,8 +222,15 @@ nav {
   opacity: 0.3;
   color: var(--dark-color);
   text-align: left;
-  font-weight: lighter;
+  font-weight: 200;
 }
+
+.theme-popup button {
+  font: var(--header-3);
+  font-weight: lighter;
+  margin-bottom: 0.15rem;
+}
+
 
 .theme-popup button.active,
 .lang-popup button.active {

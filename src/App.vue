@@ -6,6 +6,8 @@ import AppTag from "@/components/AppTag.vue";
 import { ref, onMounted, computed, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { useHead } from '@unhead/vue'
+import EndSection from "@/components/EndSection.vue";
+import PageTransition from "@/components/PageTransition.vue";
 
 const { locale } = useI18n()
 
@@ -53,10 +55,15 @@ onUnmounted(() => {
       <AppFooter />
     </div>
   </div>
+  <PageTransition />
 </template>
 
 <style scoped>
 #app {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
   width: 100%;
   display: flex;
   flex-direction: column;

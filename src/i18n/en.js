@@ -1,51 +1,95 @@
 export default {
-  nav: {
-    home: 'HOME',
-    work: 'WORK',
-    about: 'ABOUT',
-    menu: 'MENU',
-    close: 'CLOSE',
+  "nav": {
+    "home": "HOME",
+    "work": "WORK",
+    "about": "ABOUT",
+    "menu": "MENU",
+    "close": "CLOSE",
+    "dark": "DARK",
+    "light": "LIGHT"
   },
-  footer: {
-    contact: 'Contact me:',
-    privacy: 'Privacy policy',
+  "footer": {
+    "privacy": "Privacy policy"
   },
-  welcome: {
-    skill1: 'Graphic-,',
-    skill2: 'Book-',
-    skill3: '& Webdesign',
-    work: 'View all work',
-    introduction1: 'Independent graphic designer based in Belgium, creating ',
-    introduction2: 'visual identities, ',
-    introduction3: 'editorial design ',
-    introduction4: '& ',
-    introduction5: 'digital experiences.',
+  "home": {
+    "intro": {
+      "firstLine": "GRAPHIC &",
+      "secondLine": "DIGITAL DESIGNER",
+      "description": "Based in Belgium, working across visual identities, website & editorial design. Combining a strong conceptual approach with an eye for detail to create distinctive experiences across print and digital media."
+    },
+    "manifest": {
+      "line1": "Every project starts with an {idea}",
+      "line1Terms": {
+        "idea": "idea"
+      },
+      "line2": "developed through {research} and {experimentation}",
+      "line2Terms": {
+        "research": "research",
+        "experimentation": "experimentation"
+      },
+      "line3": "into a {thoughtful} visual solution",
+      "line3Terms": {
+        "thoughtful": "thoughtful"
+      },
+      "line4": "where {form} and {function} come together.",
+      "line4Terms": {
+        "form": "form",
+        "function": "function"
+      }
+    },
+    "photography": {
+      "firstLine": "& A BIT OF",
+      "secondLine": "PHOTOGRAPHY"
+    },
+    "contact": {
+      "firstPart": "Always open to creating",
+      "secondPart": "something new {together}",
+      "secondPartTerms": {
+        "together": "together."
+      }
+    }
   },
-  about: {
-    title: 'ABOUT',
-    p1: 'I AM GIEL BOOGAERTS, A 24-YEAR-OLD GRAPHIC DESIGNER CURRENTLY PURSUING A DEGREE IN DIGITAL DESIGN.',
-    p2: 'MY GOAL IS TO DISTINGUISH MYSELF THROUGH ORIGINALITY AND CONCEPTUAL THINKING. I BELIEVE AESTHETICS SHOULD BE DRIVEN BY FUNCTIONALITY, GIVING EACH PROJECT A DEEPER SENSE OF MEANING.',
-    p3_pre: 'I GRADUATED WITH HONORS FROM THE ',
-    p3_master: 'INTERNATIONAL MASTER OF READING TYPE & TYPOGRAPHY',
-    p3_mid: ' AT PXL-MAD HASSELT UNDER THE GUIDANCE OF PROF. DR. ANN BESSEMANS, COMPLETED ',
-    p3_digital: 'BOOK & TYPE',
-    p3_mid2: ' AT THE PLANTIN-MORETUS MUSEUM ANTWERP, AND AM CURRENTLY PURSUING ',
-    p3_book: 'DIGITAL DESIGN',
-    p3_end: ' AT PXL DIGITAL HASSELT.',
-    keywords_label: 'KEY WORDS',
-    keywords: 'DUTCH DESIGN, MODERN, CONCEPT-DRIVEN, SYSTEM, SWISS STYLE, TOTAL DESIGN',
-    quote: '"CONTENT PRECEDES DESIGN. DESIGN IN THE ABSENCE OF CONTENT IS NOT DESIGN, IT\'S DECORATION."',
-    quote_person: 'Jeffrey Zeldman',
+  "about": {
+    "profile": {
+      "role": "DESIGNER"
+    },
+    "education": "Graduated with honors from the {master} at PXL-MAD Hasselt under the guidance of Prof. Dr. Ann Bessemans & READSEARCH, completed {book} with great distinction at the Plantin-Moretus Museum Antwerp, and currently pursuing {digital} at PXL Digital Hasselt.",
+    "educationTerms": {
+      "master": "International Master of Reading Type & Typography",
+      "book": "Book & Type",
+      "digital": "Digital Design"
+    },
+    "internships": "Inspired by internships at {undercast} Antwerp and {claes} Brussels",
+    "internshipsTerms": {
+      "undercast": "Undercast Studio",
+      "claes": "Atelier Claes Dejans"
+    },
+    "philosophy": "My aim is to stand out through originality & concept and I believe aesthetics should be concept-driven, giving each project a deeper sense of meaning.",
+    "keywords": {
+      "dutch": "Dutch design",
+      "concept": "Concept-driven",
+      "system": "System",
+      "swiss": "Swiss style",
+      "total": "Total design"
+    },
+    "quote": {
+      "text": "\"CONTENT PRECEDES DESIGN. DESIGN IN THE ABSENCE OF CONTENT IS NOT DESIGN, IT'S DECORATION.\"",
+      "author": "Jeffrey Zeldman"
+    }
   },
-  work: {
-    title: 'WORK',
+  "project": {
+    "back": "Back to overview",
+    "context": "Context",
+    "role": "Role",
+    "otherWork": "OTHER WORK",
+    "tags": {
+      "EDITORIAL": "EDITORIAL",
+      "WEBDESIGN": "WEBDESIGN"
+    }
   },
-  project: {
-    back: '← Back',
-    prev: '← Previous',
-    next: 'Next →',
-    not_found: 'Page not found',
-    not_found_message: 'Nothing to see here...',
-    not_found_button: 'Home',
-  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "Nothing to see here...",
+    "button": "Home"
+  }
 }

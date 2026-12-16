@@ -1,7 +1,10 @@
 <script setup>
 import HeroSection from "@/components/HeroSection.vue";
-import WelcomeSection from "@/components/WelcomeSection.vue";
+import IntroSection from "@/components/IntroSection.vue";
 import { useScrollReveal } from "/scripts/useScrollReveal";
+import ManifestSection from "@/components/ManifestSection.vue";
+import PhotographySection from "@/components/PhotographySection.vue";
+import EndSection from "@/components/EndSection.vue";
 
 const { el: welcomeEl, visible: welcomeVisible } = useScrollReveal()
 </script>
@@ -10,8 +13,11 @@ const { el: welcomeEl, visible: welcomeVisible } = useScrollReveal()
   <main>
     <HeroSection />
     <div ref="welcomeEl" class="scroll-section" :class="{ visible: welcomeVisible }">
-      <WelcomeSection />
+      <IntroSection />
     </div>
+    <ManifestSection />
+    <PhotographySection />
+    <EndSection />
   </main>
 </template>
 
@@ -19,7 +25,6 @@ const { el: welcomeEl, visible: welcomeVisible } = useScrollReveal()
 main {
   display: flex;
   flex-direction: column;
-  gap: 10rem;
 }
 
 .scroll-section {
@@ -29,11 +34,5 @@ main {
 
 .scroll-section.visible {
   opacity: 1;
-}
-
-@media screen and (max-width: 650px) {
-  main {
-    gap: 5rem;
-  }
 }
 </style>

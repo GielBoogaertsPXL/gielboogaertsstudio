@@ -5,10 +5,10 @@ const { t } = useI18n()
 
 <template>
   <main>
-    <h1>{{ t('project.not_found') }}</h1>
+    <h1>{{ t('notFound.title') }}</h1>
     <section>
-      <p>{{ t('project.not_found_message') }}</p>
-      <RouterLink class="no-underline" :to="{ name: 'home' }" >{{ t('project.not_found_button') }}</RouterLink>
+      <p>{{ t('notFound.message') }}</p>
+      <RouterLink class="no-underline" :to="{ name: 'home' }" >{{ t('notFound.button') }}</RouterLink>
     </section>
   </main>
 </template>

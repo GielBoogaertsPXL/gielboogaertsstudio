@@ -4,64 +4,161 @@ import { useHeroStore } from '@/stores/useHeroStore'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
+const heroStore = useHeroStore()
+
 const wrapperEl = useTemplateRef('wrapper')
 const visible = ref(true)
 const stretched = ref(false)
-const heroStore = useHeroStore()
+const introFinished = ref(false)
 
 let observer
+let timeoutId
+let introTimeoutId
 
-onMounted(() => {
+onMounted(async () => {
+  await document.fonts.ready
+
   const wrapper = wrapperEl.value
 
-  wrapper.style.width = 'fit-content'
-  const textWidth = wrapper.offsetWidth
-  wrapper.style.width = textWidth + 'px'
+  if (!wrapper) return
 
-  setTimeout(() => {
+  const tag = wrapper.querySelector('.tag')
+  const [first, middle, last] = tag.children
+
+  wrapper.style.width = 'max-content'
+
+  const tagStyle = getComputedStyle(tag)
+  const wrapperStyle = getComputedStyle(wrapper)
+
+  const gap = parseFloat(tagStyle.columnGap) || 0
+  const fontSize = parseFloat(tagStyle.fontSize)
+
+  const padding =
+      parseFloat(wrapperStyle.paddingLeft) +
+      parseFloat(wrapperStyle.paddingRight)
+
+  const firstWidth = first.getBoundingClientRect().width
+  const middleWidth = middle.getBoundingClientRect().width
+  const lastWidth = last.getBoundingClientRect().width
+
+  const textWidth = Math.ceil(
+      firstWidth +
+      middleWidth +
+      lastWidth +
+      2 * gap +
+      padding
+  )
+
+  const offset = (lastWidth - firstWidth) / 2 / fontSize
+
+  wrapper.style.setProperty('--initial-width', `${textWidth}px`)
+  wrapper.style.setProperty('--surname-offset', `${offset}`)
+
+  wrapper.style.removeProperty('width')
+
+  timeoutId = setTimeout(() => {
     stretched.value = true
+
+    introTimeoutId = setTimeout(() => {
+      introFinished.value = true
+      heroStore.tagIntroFinished = true
+    }, 1000)
   }, 2000)
 
   const footer = document.querySelector('#footer')
-  observer = new IntersectionObserver(([entry]) => {
-    visible.value = !entry.isIntersecting
-  })
-  observer.observe(footer)
+
+  if (footer) {
+    observer = new IntersectionObserver(([entry]) => {
+      visible.value = !entry.isIntersecting
+    })
+
+    observer.observe(footer)
+  }
 })
 
 onUnmounted(() => {
-  observer.disconnect()
+  clearTimeout(timeoutId)
+  clearTimeout(introTimeoutId)
+  observer?.disconnect()
 })
 </script>
 
 <template>
-  <div ref="wrapper" :class="['tag-wrapper', { stretched, hidden: !visible }]">
-    <p class="tag" :class="{ white: heroStore.isOnHeroCenter && route.name === 'home' }">GIEL BOOGAERTS STUDIO</p>
+  <div
+      ref="wrapper"
+      :class="['tag-wrapper', { stretched, hidden: !visible }]"
+  >
+    <p
+        class="tag"
+        :class="{
+          white: heroStore.isOnHeroCenter && route.name === 'home'
+        }"
+    >
+      <span
+          class="firstname"
+          :class="{
+            'hide-firstname': introFinished && heroStore.isOnProject
+          }"
+      >
+        GIEL
+      </span>
+
+      <span
+          class="surname"
+          :class="{ 'surname-hidden': introFinished && (heroStore.isOnManifest || route.name === 'about') }"
+      >
+        BOOGAERTS
+      </span>
+
+      <span class="studio">
+        STUDIO
+      </span>
+    </p>
   </div>
 </template>
 
 <style scoped>
+@property --progress {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: true;
+}
+
 .tag-wrapper {
+  --progress: 0;
+  --initial-font-size: 6rem;
+  --final-font-size: 2rem;
+  --surname-offset: 0;
+  --initial-width: 100%;
+
+  box-sizing: border-box;
   position: fixed;
   top: 0;
   left: 50%;
   height: 100vh;
+
+  width: calc(
+      var(--initial-width) * (1 - var(--progress)) +
+      100% * var(--progress)
+  );
+
   display: flex;
   align-items: center;
+
   transform: translateX(-50%);
   padding: 0 1rem;
+
   z-index: 100;
   pointer-events: none;
-  transition: opacity 0.4s ease, width 1s ease;
   mix-blend-mode: screen;
-}
 
-.tag-wrapper.white {
-  mix-blend-mode: normal;
+  transition:
+      --progress 1s ease,
+      opacity 0.4s ease;
 }
 
 .tag-wrapper.stretched {
-  width: 100% !important;
+  --progress: 1;
 }
 
 .tag-wrapper.hidden {
@@ -69,55 +166,103 @@ onUnmounted(() => {
 }
 
 .tag {
+  position: relative;
   width: 100%;
+  margin: 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 0.25em;
+
   font: var(--header-3);
-  font-size: 6rem;
+
+  font-size: calc(
+      var(--initial-font-size) * (1 - var(--progress)) +
+      var(--final-font-size) * var(--progress)
+  );
+
   color: var(--dark-color);
   white-space: nowrap;
-  text-align: justify;
-  text-align-last: justify;
-  transition: font-size 1s ease, color 0.4s ease;
 
+  transition: color 0.4s ease;
 }
 
-.tag-wrapper.stretched .tag {
-  font-size: 2rem;
+.firstname,
+.surname,
+.studio {
+  flex-shrink: 0;
 }
+
+/* FIRSTNAME */
+
+.firstname {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.firstname.hide-firstname {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* SURNAME */
+
+.surname {
+  position: relative;
+  opacity: 1;
+
+  transform: translateX(
+      calc(
+          var(--surname-offset) *
+          1em *
+          var(--progress)
+      )
+  );
+
+  transition: opacity 0.4s ease;
+}
+
+.surname.surname-hidden {
+  opacity: 0;
+}
+
+/* HERO COLOR */
 
 .tag.white {
   color: white;
 }
 
+/* RESPONSIVE */
+
 @media screen and (max-width: 1400px) {
-  .tag {
-    font-size: 5rem;
+  .tag-wrapper {
+    --initial-font-size: 5rem;
   }
 }
 
 @media screen and (max-width: 1100px) {
-  .tag {
-    font-size: 4rem;
+  .tag-wrapper {
+    --initial-font-size: 4rem;
   }
 }
 
 @media screen and (max-width: 900px) {
-  .tag {
-    font-size: 3rem;
-  }
-  .tag-wrapper.stretched .tag {
-    font-size: 1.5rem;
+  .tag-wrapper {
+    --initial-font-size: 3rem;
+    --final-font-size: 1.5rem;
   }
 }
 
 @media screen and (max-width: 680px) {
-  .tag {
-    font-size: 2rem;
+  .tag-wrapper {
+    --initial-font-size: 2rem;
   }
 }
 
 @media screen and (max-width: 450px) {
-  .tag {
-    font-size: 1.6rem;
+  .tag-wrapper {
+    --initial-font-size: 1.6rem;
   }
 }
 </style>
