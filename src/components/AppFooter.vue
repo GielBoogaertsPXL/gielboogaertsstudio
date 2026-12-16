@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, useTemplateRef } from 'vue'
+import {onMounted, onUnmounted, useTemplateRef} from 'vue'
 
 const textEl = useTemplateRef('text')
 
@@ -42,9 +42,9 @@ onUnmounted(() => {
         <a href="https://www.instagram.com/gielboogaerts.studio/" target="_blank">Instagram</a>
         <a href="https://www.linkedin.com/in/giel-boogaerts-581b96224/" target="_blank">LinkedIn</a>
       </div>
-<!--      <div class="privacyPolicy">
-        <a href="/privacyPolicy.pdf" download>{{ t('footer.privacy') }}</a>
-      </div>-->
+      <div class="location">
+        <p>Bree, Belgium</p>
+      </div>
       <div class="filler"></div>
     </div>
     <h1 ref="text">GIEL BOOGAERTS STUDIO</h1>
@@ -61,7 +61,6 @@ footer {
   width: 100%;
   display: flex;
   gap: 1rem;
-  font: var(--body-bold);
 }
 
 .links div {
@@ -73,8 +72,9 @@ footer {
   font: var(--body-bold);
 }
 
-.privacyPolicy {
+.location {
   text-align: right;
+  font-weight: lighter;
 }
 
 a {

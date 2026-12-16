@@ -8,9 +8,9 @@ const { t } = useI18n()
 
 useSeoMeta({
   title: 'About — Giel Boogaerts',
-  description: 'Giel Boogaerts is a Belgian graphic and digital designer with a background in typography, book design, visual communication and front-end development.',
+  description: 'Giel Boogaerts is a graphic and digital designer based in Bree, Limburg, Belgium, with a background in typography, book design and front-end development.',
   ogTitle: 'About — Giel Boogaerts',
-  ogDescription: 'A multidisciplinary design practice informed by typography, conceptual thinking and a systematic approach to visual communication.',
+  ogDescription: 'An independent design practice based in Bree, Limburg, informed by typography, conceptual thinking and a systematic approach to visual communication.',
   ogType: 'profile',
   twitterCard: 'summary_large_image',
   twitterTitle: 'About — Giel Boogaerts',
@@ -21,6 +21,7 @@ const { el: profileEl, visible: profileVisible } = useScrollReveal()
 const { el: p1El, visible: p1Visible } = useScrollReveal()
 const { el: p2El, visible: p2Visible } = useScrollReveal()
 const { el: p3El, visible: p3Visible } = useScrollReveal()
+const { el: p4El, visible: p4Visible } = useScrollReveal()
 const { el: quoteEl, visible: quoteVisible } = useScrollReveal()
 
 const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total'].map(key => t(`about.keywords.${key}`)))
@@ -52,15 +53,27 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
 
     </section>
 
-
-    <!-- EDUCATION -->
-
     <section class="text-section">
 
       <p
           ref="p1El"
           class="paragraph scroll-item"
           :class="{ visible: p1Visible }"
+      >
+        <i18n-t keypath="about.location" scope="global"></i18n-t>
+      </p>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section class="text-section">
+
+      <p
+          ref="p2El"
+          class="paragraph scroll-item"
+          :class="{ visible: p2Visible }"
       >
         <i18n-t keypath="about.education" scope="global"><template #master><em>{{ t('about.educationTerms.master') }}</em></template><template #book><em>{{ t('about.educationTerms.book') }}</em></template><template #digital><em>{{ t('about.educationTerms.digital') }}</em></template></i18n-t>
       </p>
@@ -73,9 +86,9 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
     <section class="text-section">
 
       <p
-          ref="p2El"
+          ref="p3El"
           class="paragraph scroll-item"
-          :class="{ visible: p2Visible }"
+          :class="{ visible: p3Visible }"
       >
         <i18n-t keypath="about.internships" scope="global"><template #undercast><em>{{ t('about.internshipsTerms.undercast') }}</em></template><template #claes><em>{{ t('about.internshipsTerms.claes') }}</em></template></i18n-t>
       </p>
@@ -88,9 +101,9 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
     <section class="text-section">
 
       <p
-          ref="p3El"
+          ref="p4El"
           class="paragraph scroll-item"
-          :class="{ visible: p3Visible }"
+          :class="{ visible: p4Visible }"
       >
         {{ t('about.philosophy') }}
       </p>

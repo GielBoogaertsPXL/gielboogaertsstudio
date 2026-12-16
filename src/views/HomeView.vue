@@ -9,14 +9,12 @@ import { useSeoMeta } from '@unhead/vue'
 
 useSeoMeta({
   title: 'Giel Boogaerts — Graphic & Web Design',
-  description: 'Giel Boogaerts is a graphic and digital designer based in Belgium, working across visual identities, editorial design and web design.',
+  description: 'Giel Boogaerts is a graphic and digital designer based in Bree, Belgium, working across visual identities, editorial design and web design.',
   ogTitle: 'Giel Boogaerts — Graphic & Web Design',
-  ogDescription: 'Concept-driven design across print and digital media, with a focus on typography, visual identities and editorial design.',
-  ogType: 'website',
+  ogDescription: 'Independent graphic and digital designer based in Bree, Belgium, working across typography, visual identities, print and digital media.',  ogType: 'website',
   twitterCard: 'summary_large_image',
   twitterTitle: 'Giel Boogaerts — Graphic & Web Design',
-  twitterDescription: 'Graphic and digital design across print and digital media.'
-})
+  twitterDescription: 'Independent graphic and digital designer based in Bree, Belgium, working across typography, visual identities, print and digital media.',})
 
 const { el: welcomeEl, visible: welcomeVisible } = useScrollReveal()
 </script>

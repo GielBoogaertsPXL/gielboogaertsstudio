@@ -15,7 +15,7 @@ export default {
     "intro": {
       "firstLine": "GRAPHIC &",
       "secondLine": "DIGITAL DESIGNER",
-      "description": "Based in Belgium, working across visual identities, website & editorial design. Combining a strong conceptual approach with an eye for detail to create distinctive experiences across print and digital media."
+      "description": "Based in Bree, Belgium, working across visual identities, website & editorial design. Combining a strong conceptual approach with an eye for detail to create distinctive experiences across print and digital media."
     },
     "manifest": {
       "line1": "Every project starts with an {idea}",
@@ -53,6 +53,7 @@ export default {
     "profile": {
       "role": "DESIGNER"
     },
+    "location": "Based in Bree, Limburg, working on projects across both local and international contexts.",
     "education": "Graduated with honors from the {master} at PXL-MAD Hasselt under the guidance of Prof. Dr. Ann Bessemans & READSEARCH, completed {book} with great distinction at the Plantin-Moretus Museum Antwerp, and currently pursuing {digital} at PXL Digital Hasselt.",
     "educationTerms": {
       "master": "International Master of Reading Type & Typography",

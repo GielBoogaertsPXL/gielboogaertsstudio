@@ -15,7 +15,7 @@ export default {
     "intro": {
       "firstLine": "GRAFISCH &",
       "secondLine": "DIGITAAL ONTWERPER",
-      "description": "Actief in België, actief op het gebied van visuele identiteiten, webdesign & boekontwerp. Een sterke conceptuele aanpak wordt gecombineerd met oog voor detail om ervaringen te creëren in print en digitale media."
+      "description": "Gevestigd in Bree, België, actief op het gebied van visuele identiteiten, webdesign & boekontwerp. Een sterke conceptuele aanpak wordt gecombineerd met oog voor detail om ervaringen te creëren in print en digitale media."
     },
     "manifest": {
       "line1": "Elk project begint met een {idea}",
@@ -53,6 +53,7 @@ export default {
     "profile": {
       "role": "ONTWERPER"
     },
+    "location": "Gevestigd in Bree, Limburg, met een ontwerppraktijk binnen zowel een lokale als internationale context.",
     "education": "Met onderscheiding afgestudeerd aan de {master} aan PXL-MAD Hasselt onder begeleiding van prof. dr. Ann Bessemans & READSEARCH, {book} met grote onderscheiding afgerond aan het Plantin-Moretus Museum Antwerpen en momenteel bezig met de opleiding {digital} aan PXL Digital Hasselt.",
     "educationTerms": {
       "master": "Internationale Master Reading Type & Typography",
