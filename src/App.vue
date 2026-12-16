@@ -28,6 +28,20 @@ useHead({
       rel: 'canonical',
       href: canonicalUrl
     }
+  ],
+  meta: [
+    {
+      property: 'og:url',
+      content: canonicalUrl
+    },
+    {
+      property: 'og:image',
+      content: 'https://gielboogaerts.com/images/og-image.jpg'
+    },
+    {
+      name: 'twitter:image',
+      content: 'https://gielboogaerts.com/images/og-image.jpg'
+    }
   ]
 })
 
