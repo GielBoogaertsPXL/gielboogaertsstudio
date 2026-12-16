@@ -1,28 +1,44 @@
-import fs from 'node:fs/promises'
 
-const urls = [
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+const hostname = 'https://gielboogaerts.com'
+
+// Read project data
+const projects = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/projects/projects.json'), 'utf-8'))
+
+// Static pages
+const staticRoutes = [
     '/',
     '/work',
-    '/about',
-    '/work/microtype',
-    '/work/jumbledscript',
-    '/work/eopa',
-    '/work/typeinterplay',
-    '/work/virgajesse',
-    '/work/phoneticalphabet',
-    '/work/hybridpublishing',
+    '/about'
 ]
 
+// Dynamic project pages
+const projectRoutes = projects.map(project => `/work/${encodeURIComponent(project.id)}`)
+
+// Combine all routes
+const routes = [...new Set([
+    ...staticRoutes,
+    ...projectRoutes
+])]
+
+// Generate XML
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => `
-  <url>
-    <loc>https://gielboogaerts.com${url}</loc>
-  </url>
-`).join('')}
+${routes.map(route => `    <url>
+        <loc>${hostname}${route}</loc>
+    </url>`).join('\n')}
 </urlset>
 `
 
-await fs.writeFile('./dist/sitemap.xml', sitemap)
+// Write sitemap to dist
+const outputPath = path.resolve(__dirname, '../dist/sitemap.xml')
 
-console.log('✅ sitemap.xml generated')
+fs.mkdirSync(path.dirname(outputPath), { recursive: true })
+fs.writeFileSync(outputPath, sitemap, 'utf-8')
+
+console.log(`Sitemap generated successfully: ${routes.length} URLs`)
