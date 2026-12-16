@@ -6,8 +6,16 @@ import AppTag from "@/components/AppTag.vue";
 import { ref, onMounted, computed, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { useHead } from '@unhead/vue'
-import EndSection from "@/components/EndSection.vue";
 import PageTransition from "@/components/PageTransition.vue";
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+
+const canonicalUrl = computed(() => {
+  const path = route.path.replace(/\/+$/, '') || '/'
+
+  return `https://gielboogaerts.com${path}`
+})
 
 const { locale } = useI18n()
 
@@ -15,6 +23,12 @@ useHead({
   htmlAttrs: {
     lang: computed(() => locale.value),
   },
+  link: [
+    {
+      rel: 'canonical',
+      href: canonicalUrl
+    }
+  ]
 })
 
 const ready = ref(false)
