@@ -1,8 +1,15 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
-</script>
+import { useSeoMeta } from '@unhead/vue'
 
+const { t } = useI18n()
+
+useSeoMeta({
+  title: 'Not Found',
+  description: 'The requested page could not be found.',
+  robots: 'noindex, follow'
+})
+</script>
 <template>
   <main>
     <h1>{{ t('notFound.title') }}</h1>
@@ -44,18 +51,5 @@ p {
   font: var(--header-2);
   color: var(--dark-color);
   width: 65%;
-}
-
-a {
-  margin-top: 1.5rem;
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
-  border-radius: 2rem;
-  padding: 0.5rem 1rem;
-}
-
-a:hover {
-  background-color: var(--primary-color);
-  color: white;
 }
 </style>

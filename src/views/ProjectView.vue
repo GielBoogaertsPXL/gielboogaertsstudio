@@ -3,6 +3,7 @@ import { useRoute } from 'vue-router'
 import { computed } from 'vue'
 import projects from '@/projects/projects.json'
 import ProjectPage from '@/views/ProjectPage.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 import { useSeoMeta } from '@unhead/vue'
 
 
@@ -61,4 +62,6 @@ const nextProject = computed(() =>
       :prev="prevProject"
       :next="nextProject"
   />
+
+  <NotFoundView v-else />
 </template>

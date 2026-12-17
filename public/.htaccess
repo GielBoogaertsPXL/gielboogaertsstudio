@@ -1,5 +1,9 @@
 RewriteEngine On
 
+
+ErrorDocument 404 /index.html
+ErrorDocument 410 /index.html
+
 # ----------------------------------------
 # 01 — Canonical domain
 # ----------------------------------------
@@ -14,18 +18,31 @@ RewriteRule ^ https://gielboogaerts.com%{REQUEST_URI} [R=301,L]
 
 RewriteRule ^projects/(microtype|virgajesse|jumbledscript|typeinterplay|phoneticalphabet|eopa)/?$ https://gielboogaerts.com/work/$1 [R=301,L]
 
-
 # ----------------------------------------
 # 03 — Permanently removed projects
 # ----------------------------------------
 
 RewriteRule ^(work|projects)/(archetype|enzomari|plantinpress|macrotypography)/?$ - [G,L]
 
+# ----------------------------------------
+# 04 — Existing files and directories
+# ----------------------------------------
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
 
 # ----------------------------------------
-# 04 — Vue Router fallback
+# 05 — Valid Vue routes
 # ----------------------------------------
 
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ /index.html [L]
+RewriteRule ^(work|about)/?$ /index.html [L]
+
+# GENERATED_PROJECT_ROUTES
+
+# ----------------------------------------
+# 06 — Error handling
+# ----------------------------------------
+
+
+RewriteRule ^ - [R=404,L]
