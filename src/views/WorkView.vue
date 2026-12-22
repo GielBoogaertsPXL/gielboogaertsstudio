@@ -4,6 +4,7 @@ import { useScrollReveal } from '/scripts/useScrollReveal'
 import { useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
+import { getMediaDimensions } from '@/utils/mediaDimensions'
 
 useSeoMeta({
   title: 'Selected Work — Giel Boogaerts',
@@ -58,6 +59,7 @@ const workItems = projectOrder.map(id => {
               :id="item.project.id"
               :src="item.project.cover"
               :alt="item.project.title"
+              v-bind="getMediaDimensions(item.project.cover)"
           />
 
           <div class="text">

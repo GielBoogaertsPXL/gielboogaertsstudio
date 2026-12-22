@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "media:dimensions": "python3 scripts/generate-media-dimensions.py",
     "build": "vite build && node scripts/generate-sitemap.js && node scripts/generate-htaccess.js",    "preview": "vite preview",
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",

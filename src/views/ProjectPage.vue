@@ -2,6 +2,7 @@
 import {useI18n} from 'vue-i18n'
 import {ref, computed, onUnmounted, watch} from 'vue'
 import {useHeroStore} from '@/stores/useHeroStore'
+import {getMediaDimensions} from '@/utils/mediaDimensions'
 
 const {locale, t} = useI18n()
 
@@ -303,6 +304,9 @@ onUnmounted(resetMedia)
               disablepictureinpicture
               aria-hidden="true"
               :poster="project.cover"
+              v-bind="getMediaDimensions(
+    heroVideoSources.webm || heroVideoSources.mp4
+)"
               class="looping-video"
           >
             <source
@@ -333,6 +337,7 @@ onUnmounted(resetMedia)
               :ref="el => revealRef(el, index)"
               :src="block.src"
               :alt="localized(block.alt)"
+              v-bind="getMediaDimensions(block.src)"
               class="scroll-item"
               :class="{ visible: visibleItems.has(index) }"
           />
@@ -353,6 +358,11 @@ onUnmounted(resetMedia)
                 playsinline
                 disablepictureinpicture
                 aria-hidden="true"
+                v-bind="getMediaDimensions(
+    typeof block.sources === 'string'
+        ? block.sources
+        : block.sources?.webm || block.sources?.mp4
+)"
                 class="looping-video"
                 @ended="handleVideoEnded(index)"
             >
@@ -430,6 +440,7 @@ onUnmounted(resetMedia)
           <img
               :src="item.cover"
               :alt="item.title"
+              v-bind="getMediaDimensions(item.cover)"
           />
 
           <div class="text">
@@ -606,6 +617,7 @@ main {
   height: auto;
   pointer-events: none;
   user-select: none;
+  aspect-ratio: auto 4 / 3;
 }
 
 .media-text {
@@ -646,6 +658,7 @@ main {
   aspect-ratio: 4 / 3;
   display: block;
   width: 100%;
+  height: auto;
   object-fit: cover;
 }
 

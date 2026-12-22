@@ -1,0 +1,314 @@
+{
+  "/images/eopa/COC_content.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/COC_cover.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/COC_spread.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/COC_video.mp4": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/eopa/COC_video.webm": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/eopa/COV_content.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/COV_cover.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/COV_spread.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/COV_video.mp4": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/eopa/COV_video.webm": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/eopa/EOPA_content.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/EOPA_cover.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/EOPA_hero.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/eopa/EOPA_spread1.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/EOPA_spread2.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/EOPA_spread3.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/eopa/EOPA_video.mp4": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/eopa/EOPA_video.webm": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/hybridpublishing/HP_hero.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_spread1.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_spread2.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_spread3.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_spread4.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_spread5.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_spread6.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_spread7.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_spread8.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/hybridpublishing/HP_video.mp4": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/hybridpublishing/HP_video.webm": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/jumbledscript/JS_explanation.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/jumbledscript/JS_hero.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/jumbledscript/JS_index.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/jumbledscript/JS_poster1.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/jumbledscript/JS_poster2.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/jumbledscript/JS_poster3.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/jumbledscript/JS_spread1.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/jumbledscript/JS_spread2.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/jumbledscript/JS_spread3.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/jumbledscript/JS_video.mp4": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/jumbledscript/JS_video.webm": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/microtype/MT_booklet&poster1.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/microtype/MT_booklet&poster2.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/microtype/MT_hero.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/microtype/MT_poster.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/microtype/MT_spread1.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/microtype/MT_spread2.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/microtype/MT_video.mp4": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/microtype/MT_video.webm": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/og-image.jpg": {
+    "height": 631,
+    "width": 1201
+  },
+  "/images/phoneticalphabet/PAA_detail1.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/phoneticalphabet/PAA_detail2.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/phoneticalphabet/PAA_detail3.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/phoneticalphabet/PAA_detail4.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/phoneticalphabet/PAA_hero.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/phoneticalphabet/PAA_home1.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/phoneticalphabet/PAA_home2.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/photography/madeira_1.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/photography/norway_1.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/photography/norway_2.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/photography/norway_3.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/typeinterplay/TIP_content.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/typeinterplay/TIP_hero.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/typeinterplay/TIP_images.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/typeinterplay/TIP_keywords.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/typeinterplay/TIP_spread1.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/typeinterplay/TIP_spread2.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/typeinterplay/TIP_titlepage.webp": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/typeinterplay/TIP_video.mp4": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/typeinterplay/TIP_video.webm": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/virgajesse/VG_hero.webp": {
+    "height": 1125,
+    "width": 1500
+  },
+  "/images/virgajesse/VG_poster.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/virgajesse/VG_publicatie.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/virgajesse/VG_spread1.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/virgajesse/VG_spread2.webp": {
+    "height": 1500,
+    "width": 2000
+  },
+  "/images/virgajesse/VG_video.mp4": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/images/virgajesse/VG_video.webm": {
+    "height": 1200,
+    "width": 1600
+  },
+  "/logo.png": {
+    "height": 594,
+    "width": 594
+  },
+  "/photo.webp": {
+    "height": 600,
+    "width": 600
+  }
+}

@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 import { ref, onMounted, onUnmounted } from 'vue'
+import { getMediaDimensions } from '@/utils/mediaDimensions'
 
 const slides = [
   '/images/typeinterplay/TIP_hero.webp',
@@ -62,6 +63,7 @@ onUnmounted(() => {
             :src="src"
             :class="{ active: currentIndex === index }"
             alt=""
+            v-bind="getMediaDimensions(src)"
         />
       </div>
 

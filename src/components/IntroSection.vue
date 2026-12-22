@@ -1,6 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { getMediaDimensions } from '@/utils/mediaDimensions'
 
 const { t, locale } = useI18n()
 
@@ -81,7 +82,8 @@ onUnmounted(() => {
         <img
             class="profile"
             src="/photo.webp"
-            alt=""
+            alt="Giel Boogaerts"
+            v-bind="getMediaDimensions('/photo.webp')"
             @load="resizeText"
         >
       </span>
@@ -101,7 +103,10 @@ onUnmounted(() => {
       <img
           class="reveal"
           src="/images/hybridpublishing/HP_hero.webp"
-          alt=""
+          alt="Hybrid Publishing"
+          v-bind="getMediaDimensions(
+        '/images/hybridpublishing/HP_hero.webp'
+    )"
       >
 
     </div>

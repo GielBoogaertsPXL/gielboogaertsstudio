@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 import { ref, onMounted, onUnmounted } from 'vue'
+import { getMediaDimensions } from '@/utils/mediaDimensions'
 
 const slides = [
   '/images/photography/madeira_1.webp',
@@ -97,8 +98,11 @@ onUnmounted(() => {
               zIndex: index
             }"
           >
-            <img :src="src" alt="" />
-          </div>
+            <img
+                :src="src"
+                alt=""
+                v-bind="getMediaDimensions(src)"
+            />          </div>
         </div>
       </div>
     </div>

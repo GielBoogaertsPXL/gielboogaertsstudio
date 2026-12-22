@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '/scripts/useScrollReveal'
 import { useSeoMeta, useHead } from '@unhead/vue'
 import { personSchema } from '@/seo/person'
+import { getMediaDimensions } from '@/utils/mediaDimensions'
 
 const { t } = useI18n()
 
@@ -62,6 +63,7 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
         <img
             src="/photo.webp"
             alt="Giel Boogaerts"
+            v-bind="getMediaDimensions('/photo.webp')"
         />
 
         <figcaption>
@@ -230,6 +232,7 @@ figure {
 .profile img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
 }

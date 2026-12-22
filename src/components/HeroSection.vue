@@ -7,7 +7,7 @@ import {
   watch,
   nextTick
 } from 'vue'
-
+import { getMediaDimensions } from '@/utils/mediaDimensions'
 import { useHeroStore } from '@/stores/useHeroStore'
 
 const heroStore = useHeroStore()
@@ -215,6 +215,7 @@ onUnmounted(() => {
             :src="src"
             alt=""
             loading="eager"
+            v-bind="getMediaDimensions(src)"
         />
       </div>
     </div>
@@ -236,6 +237,7 @@ onUnmounted(() => {
             alt=""
             loading="eager"
             :fetchpriority="index === 0 ? 'high' : 'auto'"
+            v-bind="getMediaDimensions(src)"
         />
       </div>
     </div>
