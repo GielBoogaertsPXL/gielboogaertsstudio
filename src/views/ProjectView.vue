@@ -4,8 +4,8 @@ import { computed } from 'vue'
 import projects from '@/projects/projects.json'
 import ProjectPage from '@/views/ProjectPage.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
-import { useSeoMeta } from '@unhead/vue'
-
+import { useSeoMeta, useHead } from '@unhead/vue'
+import { createCreativeWorkSchema } from '@/seo/creativeWork'
 
 const route = useRoute()
 
@@ -40,6 +40,22 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: seoTitle,
   twitterDescription: seoDescription
+})
+
+useHead(() => {
+  const schema = createCreativeWorkSchema(project.value)
+
+  return {
+    script: schema
+        ? [
+          {
+            key: 'creativework-schema',
+            type: 'application/ld+json',
+            textContent: JSON.stringify(schema)
+          }
+        ]
+        : []
+  }
 })
 
 const prevProject = computed(() =>

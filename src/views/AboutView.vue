@@ -2,7 +2,8 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '/scripts/useScrollReveal'
-import { useSeoMeta } from '@unhead/vue'
+import { useSeoMeta, useHead } from '@unhead/vue'
+import { personSchema } from '@/seo/person'
 
 const { t } = useI18n()
 
@@ -15,6 +16,23 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: 'About — Giel Boogaerts',
   twitterDescription: 'Graphic and digital designer with a background in typography and book design.'
+})
+
+useHead({
+  script: [
+    {
+      key: 'profile-schema',
+      type: 'application/ld+json',
+      textContent: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        '@id': 'https://gielboogaerts.com/about#profile',
+        url: 'https://gielboogaerts.com/about',
+        name: 'About Giel Boogaerts',
+        mainEntity: personSchema
+      })
+    }
+  ]
 })
 
 const { el: profileEl, visible: profileVisible } = useScrollReveal()
