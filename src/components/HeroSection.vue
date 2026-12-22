@@ -31,6 +31,9 @@ const imagesReady = ref(false)
 let centerObserver
 let topObserver
 let disposed = false
+let imageTimeoutId
+
+const maxImageWait = 4000
 
 
 /* IMAGE LOADING */
@@ -44,15 +47,31 @@ async function waitForImages() {
       introEl.value.querySelectorAll('img')
   )
 
-  await Promise.allSettled(
-      images.map(img => img.decode())
-  )
+  const result = await Promise.race([
+    Promise.all(
+        images.map(img => img.decode())
+    )
+        .then(() => 'ready')
+        .catch(() => 'error'),
 
-  if (!disposed) {
-    imagesReady.value = true
+    new Promise(resolve => {
+      imageTimeoutId = setTimeout(() => {
+        resolve('timeout')
+      }, maxImageWait)
+    })
+  ])
+
+  clearTimeout(imageTimeoutId)
+
+  if (disposed || !introActive.value) return
+
+  if (result !== 'ready') {
+    finishIntro()
+    return
   }
-}
 
+  imagesReady.value = true
+}
 
 /* SCROLL OBSERVERS */
 
@@ -157,6 +176,8 @@ onMounted(() => {
 
 onUnmounted(() => {
   disposed = true
+
+  clearTimeout(imageTimeoutId)
 
   centerObserver?.disconnect()
   topObserver?.disconnect()

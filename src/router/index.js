@@ -116,15 +116,21 @@ router.beforeEach(async (to, from) => {
   // Prevent overlapping transitions
   if (transitionActive) return false
 
-  // Handle the initial website load
+// Handle the initial website load
   if (!from.matched.length) {
-    // Skip the hero intro if entering through another page
-    if (to.name !== 'home') {
-      const heroStore = useHeroStore()
-      heroStore.introPlayed = true
-    }
+    const heroStore = useHeroStore()
 
-    // Skip the black transition on initial load
+    const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    // Hero intro only on the homepage
+    heroStore.introPlayed =
+        to.name !== 'home' || prefersReducedMotion
+
+    // Typographic intro on every initial page load
+    heroStore.tagIntroFinished = prefersReducedMotion
+
     return
   }
 

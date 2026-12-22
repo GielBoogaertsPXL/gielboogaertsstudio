@@ -9,12 +9,6 @@ html {
   font-variant-emoji: text;
 }
 
-html.is-loading[data-theme="dark"],
-html.is-loading[data-theme="dark"] body {
-  background-color: #000000 !important;
-  transition: background-color 0.5s ease;
-}
-
 ::selection {
   background-color: blue;
   color: white;

@@ -1,26 +1,75 @@
+
 <script setup>
-import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
+import {
+  onMounted,
+  onUnmounted,
+  ref,
+  useTemplateRef,
+  watch
+} from 'vue'
+
 import { useHeroStore } from '@/stores/useHeroStore'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
 const heroStore = useHeroStore()
 
+const shouldPlayIntro = !heroStore.tagIntroFinished
+
 const wrapperEl = useTemplateRef('wrapper')
 const visible = ref(true)
-const stretched = ref(false)
-const introFinished = ref(false)
+
+const stretched = ref(!shouldPlayIntro)
+const introFinished = ref(!shouldPlayIntro)
+const instant = ref(!shouldPlayIntro)
 
 let observer
 let timeoutId
 let introTimeoutId
+let disposed = false
 
-onMounted(async () => {
-  await document.fonts.ready
 
+/* FINISH INTRO */
+
+function finishTagIntro() {
+  introFinished.value = true
+  heroStore.tagIntroFinished = true
+}
+
+
+/* SKIP INTRO */
+
+function skipIntro() {
+  clearTimeout(timeoutId)
+  clearTimeout(introTimeoutId)
+
+  instant.value = true
+  stretched.value = true
+
+  finishTagIntro()
+
+  heroStore.introPlayed = true
+}
+
+
+/* ROUTE CHANGE */
+
+watch(
+    () => route.path,
+    () => {
+      if (!introFinished.value) {
+        skipIntro()
+      }
+    }
+)
+
+
+/* TAG MEASUREMENTS */
+
+function measureTag() {
   const wrapper = wrapperEl.value
 
-  if (!wrapper) return
+  if (!wrapper || disposed) return
 
   const tag = wrapper.querySelector('.tag')
   const [first, middle, last] = tag.children
@@ -49,21 +98,26 @@ onMounted(async () => {
       padding
   )
 
-  const offset = (lastWidth - firstWidth) / 2 / fontSize
+  const offset =
+      (lastWidth - firstWidth) / 2 / fontSize
 
-  wrapper.style.setProperty('--initial-width', `${textWidth}px`)
-  wrapper.style.setProperty('--surname-offset', `${offset}`)
+  wrapper.style.setProperty(
+      '--initial-width',
+      `${textWidth}px`
+  )
+
+  wrapper.style.setProperty(
+      '--surname-offset',
+      `${offset}`
+  )
 
   wrapper.style.removeProperty('width')
+}
 
-  timeoutId = setTimeout(() => {
-    stretched.value = true
 
-    introTimeoutId = setTimeout(() => {
-      introFinished.value = true
-      heroStore.tagIntroFinished = true
-    }, 1000)
-  }, 2000)
+/* MOUNT */
+
+onMounted(async () => {
 
   const footer = document.querySelector('#footer')
 
@@ -74,19 +128,78 @@ onMounted(async () => {
 
     observer.observe(footer)
   }
+
+  // Measure using the available font
+  measureTag()
+
+  // Update measurements when the webfonts are ready
+  document.fonts.ready.then(() => {
+    if (!disposed) {
+      measureTag()
+    }
+  })
+
+  // Skip the animation on other pages
+  if (!shouldPlayIntro) {
+    finishTagIntro()
+    return
+  }
+
+  // Wait for fonts, with a maximum waiting time
+  let fontTimeoutId
+
+  await Promise.race([
+    document.fonts.ready,
+    new Promise(resolve => {
+      fontTimeoutId = setTimeout(resolve, 1000)
+    })
+  ])
+
+  clearTimeout(fontTimeoutId)
+
+  if (
+      disposed ||
+      introFinished.value
+  ) return
+
+  measureTag()
+
+  timeoutId = setTimeout(() => {
+    stretched.value = true
+
+    introTimeoutId = setTimeout(() => {
+      finishTagIntro()
+    }, 1000)
+
+  }, 2000)
 })
 
+
+/* CLEANUP */
+
 onUnmounted(() => {
+  disposed = true
+
   clearTimeout(timeoutId)
   clearTimeout(introTimeoutId)
+
   observer?.disconnect()
 })
 </script>
 
+
 <template>
   <div
       ref="wrapper"
-      :class="['tag-wrapper', { stretched, hidden: !visible }]"
+      :class="[
+        'tag-wrapper',
+        {
+            stretched,
+            instant,
+            hidden: !visible,
+            'intro-active': !introFinished
+        }
+    ]"
   >
     <p
         class="tag"
@@ -148,7 +261,7 @@ onUnmounted(() => {
   transform: translateX(-50%);
   padding: 0 1rem;
 
-  z-index: 100;
+  z-index: 2;
   pointer-events: none;
   mix-blend-mode: screen;
 
@@ -159,6 +272,10 @@ onUnmounted(() => {
 
 .tag-wrapper.stretched {
   --progress: 1;
+}
+
+.tag-wrapper.instant {
+  transition: opacity 0.4s ease;
 }
 
 .tag-wrapper.hidden {
@@ -233,6 +350,15 @@ onUnmounted(() => {
   color: white;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .tag-wrapper,
+  .tag,
+  .firstname,
+  .surname {
+    transition: none;
+  }
+}
+
 /* RESPONSIVE */
 
 @media screen and (max-width: 1400px) {
@@ -264,5 +390,14 @@ onUnmounted(() => {
   .tag-wrapper {
     --initial-font-size: 1.6rem;
   }
+}
+
+.tag-wrapper.intro-active {
+  mix-blend-mode: normal;
+  color: #000000;
+}
+
+:global(html[data-theme="dark"]) .tag-wrapper.intro-active {
+  color: #ffffff;
 }
 </style>

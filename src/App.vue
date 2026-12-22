@@ -3,11 +3,14 @@ import { RouterView } from "vue-router";
 import AppHeader from "@/components/AppHeader.vue";
 import AppFooter from "@/components/AppFooter.vue";
 import AppTag from "@/components/AppTag.vue";
-import { ref, onMounted, computed, onUnmounted } from "vue";
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useHead } from '@unhead/vue'
 import PageTransition from "@/components/PageTransition.vue";
 import { useRoute } from 'vue-router'
+import { useHeroStore } from '@/stores/useHeroStore'
+
+const heroStore = useHeroStore()
 
 const route = useRoute()
 
@@ -44,45 +47,32 @@ useHead({
     }
   ]
 })
-
-const ready = ref(false)
-
-onMounted(() => {
-  document.body.style.overflow = 'hidden'
-  // Add loading class so CSS can style the background specifically during load
-  document.documentElement.classList.add('is-loading')
-
-  const reveal = () => {
-    setTimeout(() => {
-      ready.value = true
-      document.body.style.overflow = ''
-      // Remove loading class when content loads
-      document.documentElement.classList.remove('is-loading')
-    }, 2500)
-  }
-
-  if (document.readyState === 'complete') {
-    reveal()
-  } else {
-    window.addEventListener('load', reveal, { once: true })
-  }
-})
-
-onUnmounted(() => {
-  document.documentElement.classList.remove('is-loading')
-})
 </script>
 
 <template>
   <div id="app">
-    <!-- AppTag stays outside #content to render immediately -->
+
+    <Transition name="intro-overlay">
+      <div
+          v-if="!heroStore.tagIntroFinished"
+          class="intro-overlay"
+          aria-hidden="true"
+      ></div>
+    </Transition>
+
     <AppTag />
-    <div id="content" :class="{ visible: ready }">
+
+    <div
+        id="content"
+        :class="{ 'intro-active': !heroStore.tagIntroFinished }"
+    >
       <AppHeader />
       <RouterView />
       <AppFooter />
     </div>
+
   </div>
+
   <PageTransition />
 </template>
 
@@ -104,11 +94,35 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 10rem;
-  opacity: 0;
-  transition: opacity 1s ease;
+  position: relative;
 }
 
-#content.visible {
-  opacity: 1;
+#content.intro-active {
+  z-index: 0;
+}
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #ffffff;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .intro-overlay {
+  background-color: #000000;
+}
+
+.intro-overlay-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.intro-overlay-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay-leave-active {
+    transition: none;
+  }
 }
 </style>
