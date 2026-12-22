@@ -1,9 +1,9 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { ref, computed, onUnmounted, watch } from 'vue'
-import { useHeroStore } from '@/stores/useHeroStore'
+import {useI18n} from 'vue-i18n'
+import {ref, computed, onUnmounted, watch} from 'vue'
+import {useHeroStore} from '@/stores/useHeroStore'
 
-const { locale, t } = useI18n()
+const {locale, t} = useI18n()
 
 const props = defineProps({
   project: Object,
@@ -45,7 +45,7 @@ watch(projectInformation, (element, previous, onCleanup) => {
     window.removeEventListener('resize', updateObserver)
     heroStore.isOnProject = false
   })
-}, { flush: 'post' })
+}, {flush: 'post'})
 
 
 /* SCROLL REVEAL */
@@ -65,13 +65,14 @@ function revealRef(el, index) {
           visibleItems.value.add(index)
 
           if (el.tagName === 'VIDEO') {
-            el.play().catch(() => {})
+            el.play().catch(() => {
+            })
           }
 
           observer.disconnect()
         }
       },
-      { threshold: 0.1 }
+      {threshold: 0.1}
   )
 
   observer.observe(el)
@@ -127,7 +128,8 @@ function handleVideoEnded(index) {
 
     if (videoEl) {
       videoEl.currentTime = 0
-      videoEl.play().catch(() => {})
+      videoEl.play().catch(() => {
+      })
     }
   }, LOOP_DELAY_MS)
 }
@@ -176,7 +178,7 @@ function resetMedia() {
 watch(
     () => props.project?.id,
     resetMedia,
-    { flush: 'sync' }
+    {flush: 'sync'}
 )
 
 onUnmounted(resetMedia)
@@ -197,7 +199,7 @@ onUnmounted(resetMedia)
 
       <!-- LEFT COLUMN -->
 
-      <aside
+      <div
           ref="projectInformation"
           class="project-information"
       >
@@ -206,14 +208,15 @@ onUnmounted(resetMedia)
 
           <!-- TITLE, TAG AND YEAR -->
 
-          <h1 class="project-title">
-            <span class="information">
-              {{ project.title }} / {{ t('project.tags.' + project.tag) }} /
-            </span>
+          <div class="project-title">
+            <h1 class="information">{{ project.title }}</h1>
+            <span class="category">
+    / {{ t('project.tags.' + project.tag) }} /
+  </span>
             <span class="year">
-              {{ project.year }}
-            </span>
-          </h1>
+    {{ project.year }}
+  </span>
+          </div>
 
           <!-- DESCRIPTION -->
 
@@ -280,7 +283,7 @@ onUnmounted(resetMedia)
 
         </div>
 
-      </aside>
+      </div>
 
       <!-- RIGHT COLUMN -->
 
@@ -496,6 +499,8 @@ main {
 
 /* TITLE AND METADATA */
 
+/* TITLE AND METADATA */
+
 .project-title {
   font: inherit;
   font-size: 1.25rem;
@@ -505,12 +510,20 @@ main {
 }
 
 .information {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.category {
   font-weight: 400;
 }
 
 .year {
   font-weight: 300;
-  margin-left: 0.25em;
 }
 
 

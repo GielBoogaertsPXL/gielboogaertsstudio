@@ -43,6 +43,7 @@ const workItems = projectOrder.map(id => {
 
 <template>
   <main>
+    <h1 class="visually-hidden">{{ t('work.heading') }}</h1>
     <section>
       <div
           v-for="item in workItems"
@@ -60,7 +61,7 @@ const workItems = projectOrder.map(id => {
           />
 
           <div class="text">
-            <span class="information">{{ item.project.title }} / {{ t('project.tags.' + item.project.tag) }} /</span>&nbsp;<span class="year">{{ item.project.year }}</span>
+            <h2 class="information">{{ item.project.title }} / {{ t('project.tags.' + item.project.tag) }} /</h2>&nbsp;<span class="year">{{ item.project.year }}</span>
           </div>
 
         </RouterLink>
@@ -79,6 +80,15 @@ section {
 }
 
 /* PROJECT ITEMS */
+
+.information {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+}
 
 .scroll-item {
   width: 50%;

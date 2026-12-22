@@ -47,7 +47,7 @@ onUnmounted(() => {
       </div>
       <div class="filler"></div>
     </div>
-    <h1 ref="text">GIEL BOOGAERTS STUDIO</h1>
+    <p class="footer-title" ref="text">GIEL BOOGAERTS STUDIO</p>
   </footer>
 </template>
 
@@ -55,6 +55,10 @@ onUnmounted(() => {
 footer {
   width: 100%;
   padding: 0.5rem 1rem 0;
+}
+
+.footer-title {
+  font-weight: bold;
 }
 
 .links {

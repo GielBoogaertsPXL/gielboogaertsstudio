@@ -37,10 +37,8 @@ export default {
         "function": "functie"
       }
     },
-    "photography": {
-      "firstLine": "& WAT",
-      "secondLine": "FOTOGRAFIE"
-    },
+    "photography": "FOTOGRAFIE",
+
     "contact": {
       "firstPart": "Altijd open om",
       "secondPart": "{together} iets nieuws te creëren.",
@@ -50,6 +48,13 @@ export default {
     }
   },
   "about": {
+    "headings": {
+      "main": "Over Giel Boogaerts",
+      "education": "Opleiding",
+      "internships": "Professionele ervaring",
+      "philosophy": "Ontwerpfilosofie",
+      "keywords": "Ontwerpinvloeden"
+    },
     "profile": {
       "role": "ONTWERPER"
     },
@@ -77,6 +82,9 @@ export default {
       "text": "\"INHOUD GAAT VOOR ONTWERP. ONTWERP ZONDER INHOUD IS GEEN ONTWERP, HET IS DECORATIE.\"",
       "author": "Jeffrey Zeldman"
     }
+  },
+  "work": {
+    "heading": "Geselecteerd Werk"
   },
   "project": {
     "back": "Terug naar overzicht",

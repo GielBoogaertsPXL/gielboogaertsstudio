@@ -29,7 +29,9 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
 
 <template>
   <main>
-
+    <h1 class="visually-hidden">
+      {{ t('about.headings.main') }}
+    </h1>
     <!-- PROFILE -->
 
     <section class="profile-section">
@@ -70,6 +72,10 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
 
     <section class="text-section">
 
+      <h2 class="visually-hidden">
+        {{ t('about.headings.education') }}
+      </h2>
+
       <p
           ref="p2El"
           class="paragraph scroll-item"
@@ -84,6 +90,10 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
     <!-- INTERNSHIPS -->
 
     <section class="text-section">
+
+      <h2 class="visually-hidden">
+        {{ t('about.headings.internships') }}
+      </h2>
 
       <p
           ref="p3El"
@@ -100,6 +110,10 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
 
     <section class="text-section">
 
+      <h2 class="visually-hidden">
+        {{ t('about.headings.philosophy') }}
+      </h2>
+
       <p
           ref="p4El"
           class="paragraph scroll-item"
@@ -114,6 +128,10 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
     <!-- KEYWORDS -->
 
     <section class="keywords-section">
+
+      <h2 class="visually-hidden">
+        {{ t('about.headings.keywords') }}
+      </h2>
 
       <div class="keywords-sticky">
 

@@ -82,7 +82,7 @@ onUnmounted(() => {
         ref="headingEl"
         :class="{ visible: headingVisible }"
     >
-      {{ t('home.photography.firstLine') }}<br>{{ t('home.photography.secondLine') }}
+      {{ t('home.photography') }}
     </h2>
 
     <div ref="sectionEl" class="scroll-area">
@@ -154,7 +154,7 @@ h2 {
   line-height: 0.9;
   font-size: 7vw;
   padding-left: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 
   opacity: 0;
   transform: translateY(20px);

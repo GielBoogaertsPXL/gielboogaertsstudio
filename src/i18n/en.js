@@ -37,10 +37,7 @@ export default {
         "function": "function"
       }
     },
-    "photography": {
-      "firstLine": "& A BIT OF",
-      "secondLine": "PHOTOGRAPHY"
-    },
+    "photography": "PHOTOGRAPHY",
     "contact": {
       "firstPart": "Always open to creating",
       "secondPart": "something new {together}",
@@ -50,6 +47,13 @@ export default {
     }
   },
   "about": {
+    "headings": {
+      "main": "About Giel Boogaerts",
+      "education": "Education",
+      "internships": "Professional experience",
+      "philosophy": "Design philosophy",
+      "keywords": "Design influences"
+    },
     "profile": {
       "role": "DESIGNER"
     },
@@ -77,6 +81,9 @@ export default {
       "text": "\"CONTENT PRECEDES DESIGN. DESIGN IN THE ABSENCE OF CONTENT IS NOT DESIGN, IT'S DECORATION.\"",
       "author": "Jeffrey Zeldman"
     }
+  },
+  "work": {
+    "heading": "Selected Work"
   },
   "project": {
     "back": "Back to overview",

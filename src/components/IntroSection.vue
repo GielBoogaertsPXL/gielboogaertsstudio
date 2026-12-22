@@ -73,7 +73,7 @@ onUnmounted(() => {
 <template>
   <section ref="sectionEl">
 
-    <h2 ref="heading" class="reveal-group">
+    <h1 ref="heading" class="reveal-group">
 
       <span ref="firstLine" class="reveal first-line">
         {{ t('home.intro.firstLine') }}
@@ -90,7 +90,7 @@ onUnmounted(() => {
         {{ t('home.intro.secondLine') }}
       </span>
 
-    </h2>
+    </h1>
 
     <div class="content reveal-group">
 
@@ -118,13 +118,13 @@ section {
 
 /* HEADING */
 
-h2 {
+h1 {
   padding: 0 1rem;
   line-height: 0.9;
   font-weight: 600;
 }
 
-h2 span {
+h1 span {
   display: block;
   width: max-content;
   white-space: nowrap;
@@ -219,7 +219,7 @@ p {
     margin-top: 25rem;
   }
 
-  h2 {
+  h1 {
     padding: 0 1rem;
   }
 
