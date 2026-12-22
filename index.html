@@ -27,17 +27,27 @@
 
     <link rel="stylesheet" href="https://use.typekit.net/spp4rqp.css">
 
-    <link rel="preload" as="image"
-          href="/images/typeinterplay/TIP_hero.webp">
+    <!-- Homepage hero image preloads -->
+    <script>
+        if (window.location.pathname === '/') {
+            const heroImages = [
+                '/images/typeinterplay/TIP_hero.webp',
+                '/images/phoneticalphabet/PAA_hero.webp',
+                '/images/hybridpublishing/HP_hero.webp',
+                '/images/microtype/MT_hero.webp'
+            ];
 
-    <link rel="preload" as="image"
-          href="/images/phoneticalphabet/PAA_hero.webp">
+            heroImages.forEach(src => {
+                const link = document.createElement('link');
 
-    <link rel="preload" as="image"
-          href="/images/hybridpublishing/HP_hero.webp">
+                link.rel = 'preload';
+                link.as = 'image';
+                link.href = src;
 
-    <link rel="preload" as="image"
-          href="/images/microtype/MT_hero.webp">
+                document.head.appendChild(link);
+            });
+        }
+    </script>
 </head>
 <body>
 <div id="app"></div>

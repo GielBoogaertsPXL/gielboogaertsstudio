@@ -227,11 +227,16 @@ onUnmounted(() => {
         :class="{ 'intro-active': introActive }"
     >
       <div
-          v-for="src in slides"
+          v-for="(src, index) in slides"
           :key="src"
           class="slide"
       >
-        <img :src="src" alt="" />
+        <img
+            :src="src"
+            alt=""
+            loading="eager"
+            :fetchpriority="index === 0 ? 'high' : 'auto'"
+        />
       </div>
     </div>
 
