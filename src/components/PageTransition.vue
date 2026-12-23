@@ -12,6 +12,7 @@ const transitionStore = useTransitionStore()
   />
 </template>
 
+
 <style scoped>
 .page-transition {
   position: fixed;
@@ -21,6 +22,10 @@ const transitionStore = useTransitionStore()
 
   transform: translateY(-100%);
   pointer-events: none;
+}
+
+.page-transition.cover,
+.page-transition.reveal {
   will-change: transform;
 }
 
@@ -28,19 +33,22 @@ const transitionStore = useTransitionStore()
   transform: translateY(0);
   pointer-events: auto;
 
-  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.5s
+  cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .page-transition.reveal {
   transform: translateY(100%);
   pointer-events: auto;
 
-  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.5s
+  cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .page-transition.idle {
   transform: translateY(-100%);
   transition: none;
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

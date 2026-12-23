@@ -1,13 +1,15 @@
-
 <script setup>
 import {
   ref,
   computed,
   onMounted,
-  onBeforeUnmount
+  onBeforeUnmount,
+  watch
 } from 'vue'
 
-import { getMediaDimensions } from '@/utils/mediaDimensions'
+import {getMediaDimensions} from '@/utils/mediaDimensions'
+import { useTransitionStore } from '@/stores/useTransitionStore'
+import { useHeroStore } from '@/stores/useHeroStore'
 
 const props = defineProps({
   sources: {
@@ -23,6 +25,9 @@ const props = defineProps({
     default: 0
   }
 })
+
+const transitionStore = useTransitionStore()
+const heroStore = useHeroStore()
 
 const videoEl = ref(null)
 const sourcesAttached = ref(false)
@@ -65,7 +70,9 @@ function canPlay() {
       !disposed &&
       inViewport &&
       !document.hidden &&
-      !motionQuery?.matches
+      !motionQuery?.matches &&
+      transitionStore.phase !== 'cover' &&
+      heroStore.tagIntroFinished
   )
 }
 
@@ -192,6 +199,19 @@ function updatePlayback() {
     pausePlayback()
   }
 }
+
+watch(
+    [
+      () => transitionStore.phase,
+      () => heroStore.tagIntroFinished
+    ],
+    () => {
+      updatePlayback()
+    },
+    {
+      flush: 'post'
+    }
+)
 
 onMounted(() => {
   const video = videoEl.value

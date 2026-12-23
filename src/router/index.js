@@ -52,7 +52,7 @@ const router = createRouter({
 /* PAGE TRANSITION SETTINGS */
 
 const transitionDuration = 500
-const maxLoadingTime = 3000
+const maxLoadingTime = 600
 
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
@@ -61,54 +61,76 @@ let transitionTarget = null
 
 /* WAIT FOR PAGE CONTENT */
 
-async function waitForPageLoad() {
-  // Wait for Vue to render the new page
-  await nextTick()
 
-  // Wait for the browser to calculate the layout
-  await new Promise(resolve => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(resolve)
-    })
-  })
+/* WAIT FOR PAGE CONTENT */
 
-  // Select visible and non-lazy-loaded images
-  const images = Array.from(
-      document.querySelectorAll('#app img')
-  ).filter(img => {
-    const rect = img.getBoundingClientRect()
+function isInViewport(element) {
+  const rect = element.getBoundingClientRect()
 
-    const isVisible =
-        rect.bottom > 0 &&
-        rect.top < window.innerHeight &&
-        rect.right > 0 &&
-        rect.left < window.innerWidth
-
-    return img.loading !== 'lazy' || isVisible
-  })
-
-  // Wait until images are loaded and decoded
-  const imagePromises = images.map(async img => {
-    try {
-      if (img.loading === 'lazy') {
-        img.loading = 'eager'
-      }
-
-      await img.decode()
-    } catch {
-      // Continue if an image fails to load
-    }
-  })
-
-  // Wait for images and fonts, with a safety timeout
-  await Promise.race([
-    Promise.allSettled([
-      document.fonts.ready,
-      ...imagePromises
-    ]),
-    wait(maxLoadingTime)
-  ])
+  return (
+      rect.width > 0 &&
+      rect.height > 0 &&
+      rect.bottom > 0 &&
+      rect.top < window.innerHeight &&
+      rect.right > 0 &&
+      rect.left < window.innerWidth
+  )
 }
+
+
+async function waitForPageLoad() {
+  let timeoutId
+
+  async function preparePage() {
+    // Wait for Vue to render the new page
+    await nextTick()
+
+    // Allow layout and scroll restoration to settle
+    await new Promise(resolve => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(resolve)
+      })
+    })
+
+    // Only consider images within the current viewport
+    const images = Array.from(
+        document.querySelectorAll('#content main img')
+    ).filter(img => {
+      return (
+          isInViewport(img) &&
+          img.loading !== 'lazy'
+      )
+    })
+
+    // Decode visible eager-loaded images
+    const imagePromises = images.map(async img => {
+      try {
+        await img.decode()
+      } catch {
+        // Continue if an image fails to load
+      }
+    })
+
+    await Promise.allSettled(imagePromises)
+  }
+
+  try {
+    await Promise.race([
+      preparePage(),
+
+      new Promise(resolve => {
+        timeoutId = setTimeout(
+            resolve,
+            maxLoadingTime
+        )
+      })
+    ])
+  } finally {
+    clearTimeout(timeoutId)
+  }
+}
+
+
 
 /* BEFORE NAVIGATION */
 
@@ -116,7 +138,7 @@ router.beforeEach(async (to, from) => {
   // Prevent overlapping transitions
   if (transitionActive) return false
 
-// Handle the initial website load
+  // Handle the initial website load
   if (!from.matched.length) {
     const heroStore = useHeroStore()
 
@@ -129,7 +151,8 @@ router.beforeEach(async (to, from) => {
         to.name !== 'home' || prefersReducedMotion
 
     // Typographic intro on every initial page load
-    heroStore.tagIntroFinished = prefersReducedMotion
+    heroStore.tagIntroFinished =
+        prefersReducedMotion
 
     return
   }
@@ -138,7 +161,11 @@ router.beforeEach(async (to, from) => {
   if (to.path === from.path) return
 
   // Respect reduced motion preferences
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (
+      window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+      ).matches
+  ) {
     return
   }
 
@@ -154,29 +181,50 @@ router.beforeEach(async (to, from) => {
   await wait(transitionDuration)
 })
 
+
+
 /* AFTER NAVIGATION */
 
 router.afterEach(async (to, from, failure) => {
-  if (!transitionActive || to !== transitionTarget) return
+  if (
+      !transitionActive ||
+      to !== transitionTarget
+  ) {
+    return
+  }
 
   const transitionStore = useTransitionStore()
 
-  // Keep the overlay black until the new page is ready
-  if (!failure) {
-    await waitForPageLoad()
+  try {
+    // Prepare the new page
+    if (!failure) {
+      await waitForPageLoad()
+    }
+  } catch (error) {
+    console.warn(
+        'Page preparation failed:',
+        error
+    )
+  } finally {
+    // Only finish the active transition
+    if (
+        transitionActive &&
+        to === transitionTarget
+    ) {
+      transitionStore.phase = 'reveal'
+
+      await nextTick()
+      await wait(transitionDuration)
+
+      if (to === transitionTarget) {
+        transitionStore.phase = 'idle'
+        transitionActive = false
+        transitionTarget = null
+      }
+    }
   }
-
-  // Reveal the new page
-  transitionStore.phase = 'reveal'
-
-  await nextTick()
-  await wait(transitionDuration)
-
-  // Reset the transition
-  transitionStore.phase = 'idle'
-  transitionActive = false
-  transitionTarget = null
 })
+
 
 /* ERROR HANDLING */
 
