@@ -16,7 +16,7 @@ html {
 
 :root {
   /* TYPOGRAPHY */
-  --typeface: 'helvetica-neue-lt-pro';
+  --typeface: 'helvetica-neue-lt-pro', 'Helvetica Neue', Helvetica, Arial;
 
   --headline: 700 6vw/calc(1em - 0.25vw) var(--typeface), sans-serif;
   --header-1: 700 7vw/calc(1em - 0.25vw) var(--typeface), sans-serif;
