@@ -1,8 +1,21 @@
+
 <script setup>
+import {
+  ref,
+  watch,
+  onMounted,
+  onUnmounted
+} from 'vue'
+
 import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
-import { ref, onMounted, onUnmounted } from 'vue'
 import { getMediaDimensions } from '@/utils/mediaDimensions'
+import { useTransitionStore } from '@/stores/useTransitionStore'
+import { useHeroStore } from '@/stores/useHeroStore'
+
+const { t } = useI18n()
+
+const transitionStore = useTransitionStore()
+const heroStore = useHeroStore()
 
 const slides = [
   '/images/typeinterplay/TIP_hero.webp',
@@ -13,22 +26,130 @@ const slides = [
 ]
 
 const sentenceEl = ref(null)
+const imagesEl = ref(null)
+
 const currentIndex = ref(0)
 const visible = ref(false)
 
-let intervalId
-let observer
+const animationRunning = ref(false)
+
+const intervalDuration = 475
+
+let intervalId = null
+let revealObserver
+let playbackObserver
+let motionQuery
+
+let inViewport = false
+let disposed = false
+let decoding = false
+let animationVersion = 0
+
+function canAnimate() {
+  return (
+      !disposed &&
+      inViewport &&
+      !document.hidden &&
+      !motionQuery?.matches &&
+      transitionStore.phase !== 'cover' &&
+      heroStore.tagIntroFinished
+  )
+}
+
+async function advanceSlide() {
+  if (
+      !canAnimate() ||
+      decoding ||
+      !imagesEl.value
+  ) return
+
+  const nextIndex =
+      (currentIndex.value + 1) % slides.length
+
+  const images =
+      imagesEl.value.querySelectorAll('img')
+
+  const nextImage = images[nextIndex]
+
+  if (!nextImage) return
+
+  // Keep the current image visible until
+  // the next image has been decoded.
+  const version = animationVersion
+
+  decoding = true
+
+  try {
+    await nextImage.decode()
+
+    if (
+        !canAnimate() ||
+        version !== animationVersion
+    ) return
+
+    currentIndex.value = nextIndex
+
+  } catch {
+    // Keep the current image visible
+    // if the next image cannot be decoded.
+  } finally {
+    decoding = false
+  }
+}
+
+function startAnimation() {
+  if (
+      intervalId !== null ||
+      !canAnimate()
+  ) return
+
+  animationRunning.value = true
+
+  intervalId = setInterval(
+      advanceSlide,
+      intervalDuration
+  )
+}
+
+function stopAnimation() {
+  animationVersion++
+
+  if (intervalId !== null) {
+    clearInterval(intervalId)
+    intervalId = null
+  }
+
+  animationRunning.value = false
+}
+
+function updateAnimationState() {
+  if (canAnimate()) {
+    startAnimation()
+  } else {
+    stopAnimation()
+  }
+}
+
+watch(
+    [
+      () => transitionStore.phase,
+      () => heroStore.tagIntroFinished
+    ],
+    updateAnimationState,
+    { flush: 'post' }
+)
 
 onMounted(() => {
-  intervalId = setInterval(() => {
-    currentIndex.value = (currentIndex.value + 1) % slides.length
-  }, 475)
+  motionQuery = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+  )
 
-  observer = new IntersectionObserver(
+  // One-time text reveal
+  revealObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           visible.value = true
-          observer.disconnect()
+          revealObserver.disconnect()
         }
       },
       {
@@ -36,14 +157,59 @@ onMounted(() => {
       }
   )
 
-  observer.observe(sentenceEl.value)
+  if (sentenceEl.value) {
+    revealObserver.observe(sentenceEl.value)
+  }
+
+  // Continuous visibility tracking
+  playbackObserver = new IntersectionObserver(
+      ([entry]) => {
+        inViewport =
+            entry.isIntersecting &&
+            entry.intersectionRatio >= 0.1
+
+        updateAnimationState()
+      },
+      {
+        threshold: 0.1
+      }
+  )
+
+  if (imagesEl.value) {
+    playbackObserver.observe(imagesEl.value)
+  }
+
+  document.addEventListener(
+      'visibilitychange',
+      updateAnimationState
+  )
+
+  motionQuery.addEventListener(
+      'change',
+      updateAnimationState
+  )
 })
 
 onUnmounted(() => {
-  clearInterval(intervalId)
-  observer?.disconnect()
+  disposed = true
+
+  stopAnimation()
+
+  revealObserver?.disconnect()
+  playbackObserver?.disconnect()
+
+  document.removeEventListener(
+      'visibilitychange',
+      updateAnimationState
+  )
+
+  motionQuery?.removeEventListener(
+      'change',
+      updateAnimationState
+  )
 })
 </script>
+
 
 <template>
   <section>
@@ -56,7 +222,11 @@ onUnmounted(() => {
         {{ t('home.contact.firstPart') }}
       </span>
 
-      <div class="images">
+      <div
+          ref="imagesEl"
+          class="images"
+          :class="{ 'animation-running': animationRunning }"
+      >
         <img
             v-for="(src, index) in slides"
             :key="src"

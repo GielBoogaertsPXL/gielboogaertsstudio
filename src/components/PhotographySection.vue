@@ -1,8 +1,13 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { getMediaDimensions } from '@/utils/mediaDimensions'
+import { useTransitionStore } from '@/stores/useTransitionStore'
+import { useHeroStore } from '@/stores/useHeroStore'
+
+const transitionStore = useTransitionStore()
+const heroStore = useHeroStore()
 
 const slides = [
   '/images/photography/madeira_1.webp',
@@ -20,7 +25,15 @@ const headingVisible = ref(false)
 const scrollDelay = 0.5
 const scrollEndDelay = 0.5
 
+const animationActive = ref(false)
+
 let headingObserver
+let sectionObserver
+let frameId = null
+
+let sectionInRange = false
+let listening = false
+let disposed = false
 
 function handleScroll() {
   if (!sectionEl.value) return
@@ -37,6 +50,73 @@ function handleScroll() {
   )
 }
 
+function scheduleScrollUpdate() {
+  if (
+      frameId !== null ||
+      !animationActive.value ||
+      disposed
+  ) return
+
+  frameId = requestAnimationFrame(() => {
+    frameId = null
+
+    if (!animationActive.value || disposed) return
+
+    handleScroll()
+  })
+}
+
+function startScrollTracking() {
+  if (listening || disposed) return
+
+  listening = true
+
+  window.addEventListener(
+      'scroll',
+      scheduleScrollUpdate,
+      { passive: true }
+  )
+}
+
+function stopScrollTracking() {
+  window.removeEventListener(
+      'scroll',
+      scheduleScrollUpdate
+  )
+
+  listening = false
+
+  if (frameId !== null) {
+    cancelAnimationFrame(frameId)
+    frameId = null
+  }
+}
+
+function updateAnimationState() {
+  if (disposed) return
+
+  const shouldAnimate =
+      sectionInRange &&
+      !document.hidden &&
+      transitionStore.phase !== 'cover' &&
+      heroStore.tagIntroFinished
+
+  animationActive.value = shouldAnimate
+
+  if (shouldAnimate) {
+    startScrollTracking()
+    scheduleScrollUpdate()
+  } else {
+    stopScrollTracking()
+  }
+}
+
+function handleResize() {
+  if (animationActive.value) {
+    scheduleScrollUpdate()
+  }
+}
+
 function getTranslateX(index) {
   if (index === 0) return 0
 
@@ -48,16 +128,35 @@ function getTranslateX(index) {
   )
 }
 
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll, { passive: true })
-  window.addEventListener('resize', handleScroll)
 
+onMounted(() => {
+  // Initialize the correct scroll position
   handleScroll()
 
+  // Activate tracking shortly before the section
+  // enters the viewport
+  sectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        sectionInRange = entry.isIntersecting
+
+        updateAnimationState()
+      },
+      {
+        rootMargin: '200px 0px',
+        threshold: 0
+      }
+  )
+
+  if (sectionEl.value) {
+    sectionObserver.observe(sectionEl.value)
+  }
+
+  // Preserve the existing heading reveal
   headingObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           headingVisible.value = true
+
           headingObserver.disconnect()
         }
       },
@@ -66,13 +165,46 @@ onMounted(() => {
       }
   )
 
-  headingObserver.observe(headingEl.value)
+  if (headingEl.value) {
+    headingObserver.observe(headingEl.value)
+  }
+
+  window.addEventListener(
+      'resize',
+      handleResize
+  )
+
+  document.addEventListener(
+      'visibilitychange',
+      updateAnimationState
+  )
 })
 
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-  window.removeEventListener('resize', handleScroll)
+watch(
+    [
+      () => transitionStore.phase,
+      () => heroStore.tagIntroFinished
+    ],
+    updateAnimationState,
+    { flush: 'post' }
+)
 
+onUnmounted(() => {
+  disposed = true
+
+  stopScrollTracking()
+
+  window.removeEventListener(
+      'resize',
+      handleResize
+  )
+
+  document.removeEventListener(
+      'visibilitychange',
+      updateAnimationState
+  )
+
+  sectionObserver?.disconnect()
   headingObserver?.disconnect()
 })
 </script>
@@ -86,7 +218,11 @@ onUnmounted(() => {
       {{ t('home.photography') }}
     </h2>
 
-    <div ref="sectionEl" class="scroll-area">
+    <div
+        ref="sectionEl"
+        class="scroll-area"
+        :class="{ 'animation-active': animationActive }"
+    >
       <div class="sticky">
         <div class="images">
           <div
@@ -145,6 +281,9 @@ section {
   position: absolute;
   inset: 0;
   overflow: hidden;
+}
+
+.animation-active .slide:not(:first-child) {
   will-change: transform;
 }
 
