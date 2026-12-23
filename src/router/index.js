@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { nextTick } from 'vue'
-import HomeView from '@/views/HomeView.vue'
 import { useTransitionStore } from '@/stores/useTransitionStore'
 import { useHeroStore } from '@/stores/useHeroStore'
 
@@ -17,7 +16,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView,
+      component: () => import('@/views/HomeView.vue'),
     },
     {
       path: '/work',

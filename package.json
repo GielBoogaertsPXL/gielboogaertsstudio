@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "media:dimensions": "python3 scripts/generate-media-dimensions.py",
-    "build": "vite build && node scripts/generate-sitemap.js && node scripts/generate-htaccess.js",    "preview": "vite preview",
+    "build": "vite build && node scripts/generate-sitemap.js && node scripts/generate-htaccess.js",
+    "preview": "vite preview",
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
@@ -14,7 +15,6 @@
   },
   "dependencies": {
     "@unhead/vue": "^3.1.0",
-    "node-fetch": "^3.3.2",
     "pinia": "^3.0.4",
     "vue": "^3.5.29",
     "vue-i18n": "^11.4.2",
