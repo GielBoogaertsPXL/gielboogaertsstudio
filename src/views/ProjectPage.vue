@@ -3,6 +3,7 @@ import {useI18n} from 'vue-i18n'
 import {ref, computed, onUnmounted, watch} from 'vue'
 import {useHeroStore} from '@/stores/useHeroStore'
 import {getMediaDimensions} from '@/utils/mediaDimensions'
+import ManagedVideo from '@/components/ManagedVideo.vue'
 
 const {locale, t} = useI18n()
 
@@ -65,15 +66,10 @@ function revealRef(el, index) {
         if (entry.isIntersecting) {
           visibleItems.value.add(index)
 
-          if (el.tagName === 'VIDEO') {
-            el.play().catch(() => {
-            })
-          }
-
           observer.disconnect()
         }
       },
-      {threshold: 0.1}
+      { threshold: 0.1 }
   )
 
   observer.observe(el)
@@ -114,28 +110,6 @@ const media = computed(() => {
   return props.project?.media || props.project?.content || []
 })
 
-
-/* VIDEO LOOP */
-
-const sectionVideoRefs = ref([])
-const loopTimeouts = {}
-const LOOP_DELAY_MS = 2000
-
-function handleVideoEnded(index) {
-  clearTimeout(loopTimeouts[index])
-
-  loopTimeouts[index] = setTimeout(() => {
-    const videoEl = sectionVideoRefs.value[index]
-
-    if (videoEl) {
-      videoEl.currentTime = 0
-      videoEl.play().catch(() => {
-      })
-    }
-  }, LOOP_DELAY_MS)
-}
-
-
 /* OTHER WORK */
 
 const otherProjects = computed(() => {
@@ -167,13 +141,6 @@ function resetMedia() {
 
   observed.clear()
   visibleItems.value.clear()
-
-  Object.keys(loopTimeouts).forEach(key => {
-    clearTimeout(loopTimeouts[key])
-    delete loopTimeouts[key]
-  })
-
-  sectionVideoRefs.value = []
 }
 
 watch(
@@ -292,35 +259,18 @@ onUnmounted(resetMedia)
 
         <!-- HERO VIDEO -->
 
+        <!-- HERO VIDEO -->
+
         <div
             v-if="heroVideoSources"
             class="hero-video-container"
         >
-          <video
-              autoplay
-              loop
-              muted
-              playsinline
-              disablepictureinpicture
-              aria-hidden="true"
+          <ManagedVideo
+              :key="`${project.id}-hero`"
+              :sources="heroVideoSources"
               :poster="project.cover"
-              v-bind="getMediaDimensions(
-    heroVideoSources.webm || heroVideoSources.mp4
-)"
-              class="looping-video"
-          >
-            <source
-                v-if="heroVideoSources.webm"
-                :src="heroVideoSources.webm"
-                type="video/webm"
-            />
-
-            <source
-                v-if="heroVideoSources.mp4"
-                :src="heroVideoSources.mp4"
-                type="video/mp4"
-            />
-          </video>
+              :loop-delay="0"
+          />
         </div>
 
         <!-- PROJECT MEDIA -->
@@ -349,44 +299,15 @@ onUnmounted(resetMedia)
 
           <div
               v-else-if="block.type === 'video'"
+              :ref="el => revealRef(el, index)"
               class="section-video-container scroll-item"
               :class="{ visible: visibleItems.has(index) }"
           >
-            <video
-                :ref="el => {
-                  revealRef(el, index)
-                  sectionVideoRefs[index] = el
-                }"
-                muted
-                playsinline
-                disablepictureinpicture
-                aria-hidden="true"
-                v-bind="getMediaDimensions(
-    typeof block.sources === 'string'
-        ? block.sources
-        : block.sources?.webm || block.sources?.mp4
-)"
-                class="looping-video"
-                @ended="handleVideoEnded(index)"
-            >
-              <source
-                  v-if="block.sources?.webm"
-                  :src="block.sources.webm"
-                  type="video/webm"
-              />
-
-              <source
-                  v-if="block.sources?.mp4"
-                  :src="block.sources.mp4"
-                  type="video/mp4"
-              />
-
-              <source
-                  v-if="typeof block.sources === 'string'"
-                  :src="block.sources"
-                  type="video/mp4"
-              />
-            </video>
+            <ManagedVideo
+                :key="`${project.id}-video-${index}`"
+                :sources="block.sources"
+                :loop-delay="2000"
+            />
           </div>
 
           <!-- TEXT -->
@@ -614,15 +535,6 @@ main {
 .section-video-container {
   width: 100%;
   overflow: hidden;
-}
-
-.looping-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  aspect-ratio: auto 4 / 3;
 }
 
 .media-text {
