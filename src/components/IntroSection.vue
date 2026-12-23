@@ -1,9 +1,9 @@
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { ref, onMounted, onUnmounted, watch } from 'vue'
-import { getMediaDimensions } from '@/utils/mediaDimensions'
+import {useI18n} from 'vue-i18n'
+import {ref, onMounted, onUnmounted, watch} from 'vue'
+import {getMediaDimensions} from '@/utils/mediaDimensions'
 
-const { t, locale } = useI18n()
+const {t, locale} = useI18n()
 
 const sectionEl = ref(null)
 const heading = ref(null)
@@ -63,7 +63,7 @@ onMounted(async () => {
   })
 })
 
-watch(locale, resizeText, { flush: 'post' })
+watch(locale, resizeText, {flush: 'post'})
 
 onUnmounted(() => {
   resizeObserver?.disconnect()
@@ -79,13 +79,14 @@ onUnmounted(() => {
       <span ref="firstLine" class="reveal first-line">
         {{ t('home.intro.firstLine') }}
 
-        <img
-            class="profile"
-            src="/photo.webp"
-            alt="Giel Boogaerts"
-            v-bind="getMediaDimensions('/photo.webp')"
-            @load="resizeText"
-        >
+<img
+    class="profile"
+    src="/photo.webp"
+    alt=""
+    v-bind="getMediaDimensions('/photo.webp')"
+    loading="eager"
+    @load="resizeText"
+>
       </span>
 
       <span ref="secondLine" class="reveal second-line">
@@ -103,10 +104,10 @@ onUnmounted(() => {
       <img
           class="reveal"
           src="/images/hybridpublishing/HP_hero.webp"
-          alt="Hybrid Publishing"
-          v-bind="getMediaDimensions(
-        '/images/hybridpublishing/HP_hero.webp'
-    )"
+          alt=""
+          v-bind="getMediaDimensions('/images/hybridpublishing/HP_hero.webp')"
+          loading="lazy"
+          decoding="async"
       >
 
     </div>
@@ -171,9 +172,8 @@ p {
   opacity: 0;
   transform: translateY(20px);
 
-  transition:
-      opacity 0.8s ease,
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.8s ease,
+  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-group.visible .reveal {

@@ -102,7 +102,10 @@ onUnmounted(() => {
                 :src="src"
                 alt=""
                 v-bind="getMediaDimensions(src)"
-            />          </div>
+                loading="lazy"
+                decoding="async"
+            />
+          </div>
         </div>
       </div>
     </div>

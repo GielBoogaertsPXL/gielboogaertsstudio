@@ -338,6 +338,9 @@ onUnmounted(resetMedia)
               :src="block.src"
               :alt="localized(block.alt)"
               v-bind="getMediaDimensions(block.src)"
+              :loading="index === 0 && !heroVideoSources ? 'eager' : 'lazy'"
+              :fetchpriority="index === 0 && !heroVideoSources ? 'high' : 'auto'"
+              decoding="async"
               class="scroll-item"
               :class="{ visible: visibleItems.has(index) }"
           />
@@ -441,6 +444,8 @@ onUnmounted(resetMedia)
               :src="item.cover"
               :alt="item.title"
               v-bind="getMediaDimensions(item.cover)"
+              loading="lazy"
+              decoding="async"
           />
 
           <div class="text">

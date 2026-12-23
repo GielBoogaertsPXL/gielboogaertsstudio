@@ -64,6 +64,9 @@ const keywords = computed(() => ['dutch', 'concept', 'system', 'swiss', 'total']
             src="/photo.webp"
             alt="Giel Boogaerts"
             v-bind="getMediaDimensions('/photo.webp')"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
         />
 
         <figcaption>

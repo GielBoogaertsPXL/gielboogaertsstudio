@@ -47,7 +47,7 @@ const workItems = projectOrder.map(id => {
     <h1 class="visually-hidden">{{ t('work.heading') }}</h1>
     <section>
       <div
-          v-for="item in workItems"
+          v-for="(item, index) in workItems"
           :key="item.project.id"
           :ref="element => item.el.value = element"
           class="scroll-item"
@@ -60,6 +60,9 @@ const workItems = projectOrder.map(id => {
               :src="item.project.cover"
               :alt="item.project.title"
               v-bind="getMediaDimensions(item.project.cover)"
+              :loading="index < 4 ? 'eager' : 'lazy'"
+              :fetchpriority="index === 0 ? 'high' : 'auto'"
+              decoding="async"
           />
 
           <div class="text">

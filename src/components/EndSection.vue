@@ -64,6 +64,8 @@ onUnmounted(() => {
             :class="{ active: currentIndex === index }"
             alt=""
             v-bind="getMediaDimensions(src)"
+            loading="lazy"
+            decoding="async"
         />
       </div>
 
