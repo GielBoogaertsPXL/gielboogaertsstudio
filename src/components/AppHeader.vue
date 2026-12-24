@@ -2,10 +2,9 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from "vue-i18n";
 import { useHeroStore } from '@/stores/useHeroStore'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 
 const route = useRoute()
-const router = useRouter()
 const heroStore = useHeroStore()
 
 const menuOpen = ref(false)
@@ -24,14 +23,9 @@ function closeMenu() {
   document.body.style.overflow = ''
 }
 
-async function setLang(lang) {
-  if (!['en', 'nl'].includes(lang)) return
-
-  langOpen.value = false
-  closeMenu()
-
+function languageTarget(lang) {
   if (route.params.lang) {
-    await router.push({
+    return {
       name: route.name,
       params: {
         ...route.params,
@@ -39,13 +33,18 @@ async function setLang(lang) {
       },
       query: route.query,
       hash: route.hash
-    })
-  } else {
-    await router.push({
-      name: 'home',
-      params: { lang }
-    })
+    }
   }
+
+  return {
+    name: 'home',
+    params: { lang }
+  }
+}
+
+function closeLanguageMenu() {
+  langOpen.value = false
+  closeMenu()
 }
 
 function setTheme(theme) {
@@ -123,13 +122,40 @@ onMounted(() => {
           </div>
 
           <div class="lang-wrapper">
-            <button class="lang-btn" @click="toggleLangPopup">
+            <button
+                type="button"
+                class="lang-btn"
+                :aria-expanded="langOpen"
+                @click="toggleLangPopup"
+            >
               {{ locale.toUpperCase() }}
             </button>
+
             <Transition name="popup">
               <div class="lang-popup" v-if="langOpen">
-                <button v-if="locale !== 'en'" @click="setLang('en')">EN</button>
-                <button v-if="locale !== 'nl'" @click="setLang('nl')">NL</button>
+
+                <RouterLink
+                    v-if="locale !== 'en'"
+                    :to="languageTarget('en')"
+                    hreflang="en"
+                    lang="en"
+                    aria-label="English"
+                    @click="closeLanguageMenu"
+                >
+                  EN
+                </RouterLink>
+
+                <RouterLink
+                    v-if="locale !== 'nl'"
+                    :to="languageTarget('nl')"
+                    hreflang="nl"
+                    lang="nl"
+                    aria-label="Nederlands"
+                    @click="closeLanguageMenu"
+                >
+                  NL
+                </RouterLink>
+
               </div>
             </Transition>
           </div>
@@ -240,7 +266,7 @@ nav {
 }
 
 .theme-popup button,
-.lang-popup button {
+.lang-popup a {
   background: none;
   border: none;
   font: var(--headline);
@@ -259,7 +285,7 @@ nav {
 
 
 .theme-popup button.active,
-.lang-popup button.active {
+.lang-popup a.active {
   opacity: 1;
 }
 
