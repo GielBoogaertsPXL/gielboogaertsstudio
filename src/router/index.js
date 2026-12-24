@@ -3,8 +3,21 @@ import { nextTick } from 'vue'
 import { useTransitionStore } from '@/stores/useTransitionStore'
 import { useHeroStore } from '@/stores/useHeroStore'
 
+function redirectProjectToEnglish(to) {
+  return {
+    name: 'projects',
+    params: {
+      lang: 'en',
+      id: to.params.id
+    },
+    query: to.query,
+    hash: to.hash
+  }
+}
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  sensitive: true,
 
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
@@ -12,40 +25,86 @@ const router = createRouter({
     return { top: 0 }
   },
 
+
   routes: [
+    // LANGUAGE ROUTES
+
     {
-      path: '/',
+      path: '/:lang(en|nl)',
       name: 'home',
       component: () => import('@/views/HomeView.vue'),
     },
     {
-      path: '/work',
+      path: '/:lang(en|nl)/work',
       name: 'work',
       component: () => import('@/views/WorkView.vue'),
     },
     {
-      path: '/work/:id',
+      path: '/:lang(en|nl)/work/:id',
       name: 'projects',
       component: () => import('@/views/ProjectView.vue'),
     },
     {
-      path: '/about',
+      path: '/:lang(en|nl)/about',
       name: 'about',
       component: () => import('@/views/AboutView.vue'),
     },
+
+    // DEFAULT LANGUAGE
+
+    {
+      path: '/',
+      redirect: {
+        name: 'home',
+        params: { lang: 'en' }
+      },
+    },
+
+    // PREVIOUS URL STRUCTURE
+
+    {
+      path: '/work',
+      redirect: {
+        name: 'work',
+        params: { lang: 'en' }
+      },
+    },
+    {
+      path: '/about',
+      redirect: {
+        name: 'about',
+        params: { lang: 'en' }
+      },
+    },
+    {
+      path: '/work/:id(typeinterplay|phoneticalphabet|hybridpublishing|microtype|eopa|virgajesse|jumbledscript)',
+      redirect: redirectProjectToEnglish,
+    },
+
+    // LEGACY PROJECT URLS
+
+    {
+      path: '/projects/:id(microtype|virgajesse|jumbledscript|typeinterplay|phoneticalphabet|eopa)',
+      redirect: redirectProjectToEnglish,
+    },
+
+    // LOCALIZED NOT FOUND
+
+    {
+      path: '/:lang(en|nl)/:pathMatch(.*)*',
+      name: 'localized-not-found',
+      component: () => import('@/views/NotFoundView.vue'),
+    },
+
+    // GENERAL NOT FOUND
+
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/views/NotFoundView.vue'),
     },
-    /*
-    {
-      path: '/application',
-      name: 'application',
-      component: () => import('@/views/ApplicationViewEN.vue'),
-    },
-    */
   ],
+
 })
 
 /* PAGE TRANSITION SETTINGS */

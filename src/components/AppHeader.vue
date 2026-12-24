@@ -77,11 +77,19 @@ onMounted(() => {
 
     <Transition name="overlay">
       <div class="overlay" v-if="menuOpen">
-        <nav>
-          <RouterLink :to="{ name: 'home' }" @click="closeMenu">{{ t('nav.home') }}</RouterLink>
-          <RouterLink :to="{ name: 'work' }" @click="closeMenu">{{ t('nav.work') }}</RouterLink>
-          <RouterLink :to="{ name: 'about' }" @click="closeMenu">{{ t('nav.about') }}</RouterLink>
-        </nav>
+          <nav>
+            <RouterLink :to="{ name: 'home', params: { lang: route.params.lang || 'en' }}" @click="closeMenu">
+              {{ t('nav.home') }}
+            </RouterLink>
+
+            <RouterLink :to="{ name: 'work', params: { lang: route.params.lang || 'en' }}" @click="closeMenu">
+              {{ t('nav.work') }}
+            </RouterLink>
+
+            <RouterLink :to="{ name: 'about', params: { lang: route.params.lang || 'en' }}" @click="closeMenu">
+              {{ t('nav.about') }}
+            </RouterLink>
+          </nav>
 
         <div class="overlay-actions">
           <div class="theme-wrapper">

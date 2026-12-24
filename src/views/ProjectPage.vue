@@ -157,7 +157,7 @@ onUnmounted(resetMedia)
 
   <main v-if="project" :key="project.id">
 
-    <RouterLink to="/work" class="back-button">
+    <RouterLink :to="{ name: 'work', params: { lang: $route.params.lang || 'en' }}" class="back-button">
       {{ t('project.back') }}
     </RouterLink>
 
@@ -259,8 +259,6 @@ onUnmounted(resetMedia)
 
         <!-- HERO VIDEO -->
 
-        <!-- HERO VIDEO -->
-
         <div
             v-if="heroVideoSources"
             class="hero-video-container"
@@ -357,8 +355,13 @@ onUnmounted(resetMedia)
         <RouterLink
             v-for="item in otherProjects"
             :key="item.id"
-            :to="`/work/${item.id}`"
-            class="other-project"
+            :to="{
+  name: 'projects',
+  params: {
+    lang: $route.params.lang || 'en',
+    id: item.id
+  }
+}"            class="other-project"
         >
 
           <img

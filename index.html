@@ -29,7 +29,9 @@
 
     <!-- Homepage hero image preloads -->
     <script>
-        if (window.location.pathname === '/') {
+        const path = window.location.pathname.replace(/\/+$/, '') || '/';
+
+        if (['/', '/en', '/nl'].includes(path)) {
             const heroImages = [
                 '/images/typeinterplay/TIP_hero.webp',
                 '/images/phoneticalphabet/PAA_hero.webp',

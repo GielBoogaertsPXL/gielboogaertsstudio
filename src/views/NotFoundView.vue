@@ -15,8 +15,15 @@ useSeoMeta({
     <h1>{{ t('notFound.title') }}</h1>
     <section>
       <p>{{ t('notFound.message') }}</p>
-      <RouterLink class="no-underline" :to="{ name: 'home' }" >{{ t('notFound.button') }}</RouterLink>
-    </section>
+      <RouterLink
+          class="no-underline"
+          :to="{
+    name: 'home',
+    params: { lang: $route.params.lang || 'en' }
+  }"
+      >
+        {{ t('notFound.button') }}
+      </RouterLink>    </section>
   </main>
 </template>
 

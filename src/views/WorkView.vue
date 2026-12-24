@@ -53,8 +53,7 @@ const workItems = projectOrder.map(id => {
           class="scroll-item"
           :class="{ visible: item.visible.value }"
       >
-        <RouterLink :to="`/work/${item.project.id}`">
-
+        <RouterLink :to="{ name: 'projects', params: { lang: $route.params.lang || 'en', id: item.project.id }}">
           <img
               :id="item.project.id"
               :src="item.project.cover"
