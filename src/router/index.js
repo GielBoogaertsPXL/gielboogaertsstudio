@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { nextTick } from 'vue'
 import { useTransitionStore } from '@/stores/useTransitionStore'
 import { useHeroStore } from '@/stores/useHeroStore'
+import i18n from '@/i18n'
 
 function redirectProjectToEnglish(to) {
   return {
@@ -105,6 +106,16 @@ const router = createRouter({
     },
   ],
 
+})
+
+/* LANGUAGE SYNCHRONIZATION */
+
+router.afterEach((to, from, failure) => {
+  if (failure) return
+
+  const lang = to.params.lang === 'nl' ? 'nl' : 'en'
+
+  i18n.global.locale.value = lang
 })
 
 /* PAGE TRANSITION SETTINGS */

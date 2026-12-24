@@ -2,9 +2,10 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from "vue-i18n";
 import { useHeroStore } from '@/stores/useHeroStore'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
+const router = useRouter()
 const heroStore = useHeroStore()
 
 const menuOpen = ref(false)
@@ -23,11 +24,28 @@ function closeMenu() {
   document.body.style.overflow = ''
 }
 
-function setLang(lang) {
-  locale.value = lang
-  localStorage.setItem('locale', lang)
+async function setLang(lang) {
+  if (!['en', 'nl'].includes(lang)) return
+
   langOpen.value = false
   closeMenu()
+
+  if (route.params.lang) {
+    await router.push({
+      name: route.name,
+      params: {
+        ...route.params,
+        lang
+      },
+      query: route.query,
+      hash: route.hash
+    })
+  } else {
+    await router.push({
+      name: 'home',
+      params: { lang }
+    })
+  }
 }
 
 function setTheme(theme) {
