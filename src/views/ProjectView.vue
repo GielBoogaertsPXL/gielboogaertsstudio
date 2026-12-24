@@ -6,8 +6,10 @@ import ProjectPage from '@/views/ProjectPage.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import { useHead } from '@unhead/vue'
 import { createCreativeWorkSchema } from '@/seo/creativeWork'
+import { useI18n } from 'vue-i18n'
 
 const route = useRoute()
+const { locale } = useI18n()
 
 const currentIndex = computed(() =>
     projects.findIndex(p => p.id === route.params.id)
@@ -18,7 +20,10 @@ const project = computed(() =>
 )
 
 useHead(() => {
-  const schema = createCreativeWorkSchema(project.value)
+  const schema = createCreativeWorkSchema(
+      project.value,
+      locale.value
+  )
 
   return {
     script: schema

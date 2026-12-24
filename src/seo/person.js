@@ -1,31 +1,7 @@
 export const personId = 'https://gielboogaerts.com/#person'
 
-export const personSchema = {
-    '@type': 'Person',
-    '@id': personId,
-
-    name: 'Giel Boogaerts',
-    givenName: 'Giel',
-    familyName: 'Boogaerts',
-
-    url: 'https://gielboogaerts.com/',
-    image: 'https://gielboogaerts.com/photo.webp',
-
-    jobTitle: 'Graphic & Digital Designer',
-
-    description: 'Giel Boogaerts is a graphic and digital designer based in Bree, Limburg, Belgium, with a background in typography, book design and front-end development.',
-
-    workLocation: {
-        '@type': 'Place',
-        address: {
-            '@type': 'PostalAddress',
-            addressLocality: 'Bree',
-            addressRegion: 'Limburg',
-            addressCountry: 'BE'
-        }
-    },
-
-    knowsAbout: [
+const expertise = {
+    en: [
         'Graphic Design',
         'Digital Design',
         'Typography',
@@ -36,23 +12,64 @@ export const personSchema = {
         'Front-end Development'
     ],
 
-    alumniOf: [
-        {
-            '@type': 'EducationalOrganization',
-            name: 'PXL-MAD School of Arts'
+    nl: [
+        'Grafisch ontwerp',
+        'Digitaal ontwerp',
+        'Typografie',
+        'Redactioneel ontwerp',
+        'Boekontwerp',
+        'Visuele identiteit',
+        'Webdesign',
+        'Front-end development'
+    ]
+}
+
+export function createPersonSchema(locale, description) {
+    const lang = locale === 'nl' ? 'nl' : 'en'
+
+    return {
+        '@type': 'Person',
+        '@id': personId,
+
+        name: 'Giel Boogaerts',
+        givenName: 'Giel',
+        familyName: 'Boogaerts',
+
+        url: 'https://gielboogaerts.com/en',
+        image: 'https://gielboogaerts.com/photo.webp',
+
+        jobTitle: lang === 'nl'
+            ? 'Grafisch en digitaal ontwerper'
+            : 'Graphic & Digital Designer',
+
+        description,
+
+        workLocation: {
+            '@type': 'Place',
+            address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Bree',
+                addressRegion: 'Limburg',
+                addressCountry: 'BE'
+            }
         },
-        {
-            '@type': 'EducationalOrganization',
-            name: 'Plantin Institute of Typography'
-        }
-    ],
 
-    mainEntityOfPage: {
-        '@id': 'https://gielboogaerts.com/about#profile'
-    },
+        knowsAbout: expertise[lang],
 
-    sameAs: [
-        'https://www.instagram.com/gielboogaerts.studio/',
-        'https://www.linkedin.com/in/giel-boogaerts-581b96224/'
-    ],
+        alumniOf: [
+            {
+                '@type': 'EducationalOrganization',
+                name: 'PXL-MAD School of Arts'
+            },
+            {
+                '@type': 'EducationalOrganization',
+                name: 'Plantin Institute of Typography'
+            }
+        ],
+
+        sameAs: [
+            'https://www.instagram.com/gielboogaerts.studio/',
+            'https://www.linkedin.com/in/giel-boogaerts-581b96224/'
+        ]
+    }
 }

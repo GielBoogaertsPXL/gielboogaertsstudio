@@ -4,30 +4,45 @@ import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '/scripts/useScrollReveal'
 import { usePageSeo } from '@/seo/usePageSeo.js'
 import { useHead } from '@unhead/vue'
-import { personSchema } from '@/seo/person'
+import { createPersonSchema } from '@/seo/person'
 import { getMediaDimensions } from '@/utils/mediaDimensions'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 usePageSeo('about', {
   ogType: 'profile'
 })
 
-useHead({
-  script: [
-    {
-      key: 'profile-schema',
-      type: 'application/ld+json',
-      textContent: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'ProfilePage',
-        '@id': 'https://gielboogaerts.com/about#profile',
-        url: 'https://gielboogaerts.com/about',
-        name: 'About Giel Boogaerts',
-        mainEntity: personSchema
-      })
-    }
-  ]
+useHead(() => {
+  const lang = locale.value === 'nl' ? 'nl' : 'en'
+
+  const pageUrl = `https://gielboogaerts.com/${lang}/about`
+
+  const description = t('seo.about.description')
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${pageUrl}#profile`,
+
+    url: pageUrl,
+    inLanguage: lang,
+
+    name: t('about.headings.main'),
+    description,
+
+    mainEntity: createPersonSchema(lang, description)
+  }
+
+  return {
+    script: [
+      {
+        key: 'profile-schema',
+        type: 'application/ld+json',
+        textContent: JSON.stringify(schema)
+      }
+    ]
+  }
 })
 
 const { el: profileEl, visible: profileVisible } = useScrollReveal()

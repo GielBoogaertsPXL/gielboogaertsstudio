@@ -1,45 +1,73 @@
-import { personId } from './person'
+import { personId } from './person.js'
+import { getProjectSeo } from './projectMeta.js'
 
 const baseUrl = 'https://gielboogaerts.com'
 
 const genres = {
-    EDITORIAL: 'Editorial Design',
-    WEBDESIGN: 'Web Design'
+    en: {
+        EDITORIAL: 'Editorial Design',
+        WEBDESIGN: 'Web Design'
+    },
+
+    nl: {
+        EDITORIAL: 'Redactioneel ontwerp',
+        WEBDESIGN: 'Webdesign'
+    }
 }
 
-export function createCreativeWorkSchema(project) {
+export function createCreativeWorkSchema(
+    project,
+    locale = 'en'
+) {
     if (!project) return null
 
-    const projectUrl = `${baseUrl}/work/${project.id}`
+    const lang = locale === 'nl' ? 'nl' : 'en'
+
+    const projectUrl =
+        `${baseUrl}/${lang}/work/${project.id}`
+
+    const pageId = `${projectUrl}#webpage`
+
+    const creativeWorkId =
+        `${baseUrl}/en/work/${project.id}#creativework`
+
+    const seo = getProjectSeo(project, lang)
 
     return {
         '@context': 'https://schema.org',
-        '@type': 'CreativeWork',
-        '@id': `${projectUrl}#creativework`,
-
-        name: project.seo?.title || project.title,
-
-        description:
-            project.seo?.description
-            || project.description?.en?.[0],
+        '@type': 'WebPage',
+        '@id': pageId,
 
         url: projectUrl,
+        inLanguage: lang,
 
-        image: new URL(project.cover, baseUrl).href,
+        name: seo.title,
+        description: seo.description,
 
-        dateCreated: project.year,
+        mainEntity: {
+            '@type': 'CreativeWork',
+            '@id': creativeWorkId,
 
-        genre: genres[project.tag] || project.tag,
+            name: seo.title,
+            description: seo.description,
 
-        creator: {
-            '@type': 'Person',
-            '@id': personId,
-            name: 'Giel Boogaerts'
-        },
+            url: projectUrl,
 
-        mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': projectUrl
+            image: new URL(project.cover, baseUrl).href,
+
+            dateCreated: project.year,
+
+            genre: genres[lang][project.tag] || project.tag,
+
+            creator: {
+                '@type': 'Person',
+                '@id': personId,
+                name: 'Giel Boogaerts'
+            },
+
+            mainEntityOfPage: {
+                '@id': pageId
+            }
         }
     }
 }
