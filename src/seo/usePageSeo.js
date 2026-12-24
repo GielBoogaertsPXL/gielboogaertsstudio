@@ -1,5 +1,6 @@
 import { useSeoMeta } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
+import { usePageLinks } from './usePageLinks'
 
 export function usePageSeo(
     page,
@@ -8,6 +9,10 @@ export function usePageSeo(
     const { t } = useI18n()
 
     const key = `seo.${page}`
+
+    if (!noindex) {
+        usePageLinks(page)
+    }
 
     return useSeoMeta({
         title: () => t(`${key}.title`),

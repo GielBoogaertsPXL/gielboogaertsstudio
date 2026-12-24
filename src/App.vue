@@ -7,42 +7,18 @@ import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useHead } from '@unhead/vue'
 import PageTransition from "@/components/PageTransition.vue";
-import { useRoute } from 'vue-router'
 import { useHeroStore } from '@/stores/useHeroStore'
 
 const heroStore = useHeroStore()
-
-const route = useRoute()
-
-const canonicalUrl = computed(() => {
-  const path = route.path.replace(/\/+$/, '') || '/'
-
-  return `https://gielboogaerts.com${path}`
-})
 
 const { locale } = useI18n()
 
 useHead({
   htmlAttrs: {
-    lang: computed(() => locale.value),
+    lang: computed(() => locale.value)
   },
-  link: [
-    {
-      rel: 'canonical',
-      href: canonicalUrl
-    }
-  ],
+
   meta: [
-    {
-      property: 'og:url',
-      content: canonicalUrl
-    },
-    {
-      property: 'og:locale',
-      content: computed(() =>
-          locale.value === 'nl' ? 'nl_BE' : 'en_GB'
-      )
-    },
     {
       property: 'og:image',
       content: 'https://gielboogaerts.com/images/og-image.jpg'
@@ -50,6 +26,12 @@ useHead({
     {
       name: 'twitter:image',
       content: 'https://gielboogaerts.com/images/og-image.jpg'
+    },
+    {
+      property: 'og:locale',
+      content: computed(() =>
+          locale.value === 'nl' ? 'nl_BE' : 'en_GB'
+      )
     }
   ]
 })

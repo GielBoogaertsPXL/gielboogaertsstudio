@@ -6,6 +6,7 @@ import {getMediaDimensions} from '@/utils/mediaDimensions'
 import ManagedVideo from '@/components/ManagedVideo.vue'
 import { useSeoMeta } from '@unhead/vue'
 import { getProjectSeo } from '@/seo/projectMeta'
+import { usePageLinks } from '@/seo/usePageLinks'
 
 const {locale, t} = useI18n()
 
@@ -18,6 +19,8 @@ const props = defineProps({
 const seo = computed(() =>
     getProjectSeo(props.project, locale.value)
 )
+
+usePageLinks('projects')
 
 useSeoMeta({
   title: () => seo.value.title,
