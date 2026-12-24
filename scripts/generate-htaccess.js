@@ -1,57 +1,67 @@
 import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+import {
+    baseUrl,
+    projectIds,
+    removedProjectIds,
+    legacyProjectIds
+} from './seo-routes.js'
 
-// Read project data
-const projects = JSON.parse(
-    fs.readFileSync(
-        path.resolve(__dirname, '../src/projects/projects.json'),
-        'utf-8'
-    )
-)
+const active = projectIds.join('|')
+const legacy = legacyProjectIds.join('|')
+const removed = removedProjectIds.join('|')
 
-// Escape special regex characters
-const escapeRegex = value =>
-    value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const replacements = {
+    '# GENERATED_LEGACY_PROJECT_REDIRECTS': [
+            active
+                ? `RewriteRule ^work/(${active})/?$ ${baseUrl}/en/work/$1 [R=301,L]`
+                : '',
 
-// Generate valid project IDs
-const projectIds = [...new Set(
-    projects.map(project => project.id)
-)]
+            legacy
+                ? `RewriteRule ^projects/(${legacy})/?$ ${baseUrl}/en/work/$1 [R=301,L]`
+                : ''
+        ].filter(Boolean).join('\n')
+        || '# No legacy project redirects',
 
-// Generate Apache rewrite rule
-const projectRule = projectIds.length
-    ? `RewriteRule ^work/(${projectIds.map(escapeRegex).join('|')})/?$ /index.html [L]`
-    : '# No project routes'
+    '# GENERATED_PROJECT_SLASH_REDIRECTS': active
+        ? `RewriteRule ^((?:en|nl)/work/(?:${active}))/$ ${baseUrl}/$1 [R=301,L]`
+        : '# No project slash redirects',
 
-// Read .htaccess template
-const template = fs.readFileSync(
-    path.resolve(__dirname, '../public/.htaccess'),
-    'utf-8'
-)
+    '# GENERATED_REMOVED_PROJECT_ROUTES': removed
+        ? `RewriteRule ^(?:work|projects|(?:en|nl)/work)/(?:${removed})/?$ - [G,L]`
+        : '# No removed projects',
 
-// Validate placeholder
-const placeholder = '# GENERATED_PROJECT_ROUTES'
-
-if (!template.includes(placeholder)) {
-    throw new Error('Project routes placeholder missing in .htaccess')
+    '# GENERATED_PROJECT_ROUTES': active
+        ? `RewriteRule ^(?:en|nl)/work/(?:${active})$ /index.html [L]`
+        : '# No project routes'
 }
 
-// Replace placeholder
-const htaccess = template.replace(
-    placeholder,
-    projectRule
+let htaccess = fs.readFileSync(
+    new URL('../public/.htaccess', import.meta.url),
+    'utf8'
 )
 
-// Write generated .htaccess
+for (const [placeholder, rule] of Object.entries(replacements)) {
+    if (htaccess.split(placeholder).length !== 2) {
+        throw new Error(
+            `Missing or duplicated placeholder: ${placeholder}`
+        )
+    }
+
+    htaccess = htaccess.replace(placeholder, rule)
+}
+
+fs.mkdirSync(
+    new URL('../dist/', import.meta.url),
+    { recursive: true }
+)
+
 fs.writeFileSync(
-    path.resolve(__dirname, '../dist/.htaccess'),
+    new URL('../dist/.htaccess', import.meta.url),
     htaccess,
-    'utf-8'
+    'utf8'
 )
 
 console.log(
-    `Successfully generated .htaccess with ${projectIds.length} project routes`
+    `Successfully generated .htaccess for ${projectIds.length * 2} localized project routes`
 )

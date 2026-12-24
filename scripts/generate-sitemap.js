@@ -1,44 +1,47 @@
-
 import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+import {
+    baseUrl,
+    languages,
+    pagePaths
+} from './seo-routes.js'
 
-const hostname = 'https://gielboogaerts.com'
+const entries = pagePaths.flatMap(pagePath => {
+    const alternateLinks = [
+        ...languages.map(lang => ({
+            lang,
+            href: `${baseUrl}/${lang}${pagePath}`
+        })),
+        {
+            lang: 'x-default',
+            href: `${baseUrl}/en${pagePath}`
+        }
+    ]
 
-// Read project data
-const projects = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/projects/projects.json'), 'utf-8'))
+    return languages.map(lang => `  <url>
+    <loc>${baseUrl}/${lang}${pagePath}</loc>
+${alternateLinks.map(alternate => `    <xhtml:link rel="alternate" hreflang="${alternate.lang}" href="${alternate.href}" />`).join('\n')}
+  </url>`)
+})
 
-// Static pages
-const staticRoutes = [
-    '/',
-    '/work',
-    '/about'
-]
-
-// Dynamic project pages
-const projectRoutes = projects.map(project => `/work/${encodeURIComponent(project.id)}`)
-
-// Combine all routes
-const routes = [...new Set([
-    ...staticRoutes,
-    ...projectRoutes
-])]
-
-// Generate XML
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map(route => `    <url>
-        <loc>${hostname}${route}</loc>
-    </url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
 </urlset>
 `
 
-// Write sitemap to dist
-const outputPath = path.resolve(__dirname, '../dist/sitemap.xml')
+fs.mkdirSync(
+    new URL('../dist/', import.meta.url),
+    { recursive: true }
+)
 
-fs.mkdirSync(path.dirname(outputPath), { recursive: true })
-fs.writeFileSync(outputPath, sitemap, 'utf-8')
+fs.writeFileSync(
+    new URL('../dist/sitemap.xml', import.meta.url),
+    sitemap,
+    'utf8'
+)
 
-console.log(`Sitemap generated successfully: ${routes.length} URLs`)
+console.log(
+    `Sitemap generated successfully: ${entries.length} URLs`
+)
