@@ -1,4 +1,33 @@
 export default {
+  seo: {
+    home: {
+      title: 'Giel Boogaerts — Grafisch ontwerp & webdesign',
+      description: 'Giel Boogaerts is een grafisch en digitaal ontwerper uit Bree, België, actief binnen visuele identiteiten, redactioneel ontwerp en webdesign.',
+      ogDescription: 'Onafhankelijk grafisch en digitaal ontwerper uit Bree, België, actief binnen typografie, visuele identiteiten, print en digitale media.',
+      twitterDescription: 'Onafhankelijk grafisch en digitaal ontwerper uit Bree, België, actief binnen typografie, visuele identiteiten, print en digitale media.'
+    },
+
+    work: {
+      title: 'Geselecteerd werk — Giel Boogaerts',
+      description: 'Een selectie van grafische en digitale ontwerpprojecten van Giel Boogaerts.',
+      ogDescription: 'Geselecteerde projecten binnen redactioneel ontwerp, print en digitale media.',
+      twitterDescription: 'Geselecteerde projecten binnen redactioneel ontwerp, print en digitale media.'
+    },
+
+    about: {
+      title: 'Over — Giel Boogaerts',
+      description: 'Giel Boogaerts is een grafisch en digitaal ontwerper uit Bree, België, met een achtergrond in typografie, boekontwerp en front-end development.',
+      ogDescription: 'Een onafhankelijke ontwerppraktijk in Bree, gebaseerd op typografie, conceptueel denken en een systematische aanpak van visuele communicatie.',
+      twitterDescription: 'Grafisch en digitaal ontwerper met een achtergrond in typografie en boekontwerp.'
+    },
+
+    notFound: {
+      title: 'Pagina niet gevonden — Giel Boogaerts',
+      description: 'De opgevraagde pagina kon niet worden gevonden.',
+      ogDescription: 'De opgevraagde pagina kon niet worden gevonden.',
+      twitterDescription: 'De opgevraagde pagina kon niet worden gevonden.'
+    }
+  },
   "nav": {
     "home": "HOME",
     "work": "WERK",

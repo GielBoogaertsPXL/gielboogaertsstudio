@@ -38,6 +38,12 @@ useHead({
       content: canonicalUrl
     },
     {
+      property: 'og:locale',
+      content: computed(() =>
+          locale.value === 'nl' ? 'nl_BE' : 'en_GB'
+      )
+    },
+    {
       property: 'og:image',
       content: 'https://gielboogaerts.com/images/og-image.jpg'
     },

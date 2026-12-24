@@ -1,21 +1,12 @@
 <script setup>
 import projects from '@/projects/projects.json'
 import { useScrollReveal } from '/scripts/useScrollReveal'
-import { useSeoMeta } from '@unhead/vue'
+import { usePageSeo } from '@/seo/usePageSeo.js'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 import { getMediaDimensions } from '@/utils/mediaDimensions'
 
-useSeoMeta({
-  title: 'Selected Work — Giel Boogaerts',
-  description: 'A selection of graphic and digital design projects by Giel Boogaerts.',
-  ogTitle: 'Selected Work — Giel Boogaerts',
-  ogDescription: 'Selected projects across editorial design, print and digital media.',
-  ogType: 'website',
-  twitterCard: 'summary_large_image',
-  twitterTitle: 'Selected Work — Giel Boogaerts',
-  twitterDescription: 'Selected projects across editorial design, print and digital media.'
-})
+usePageSeo('work')
 
 const projectMap = Object.fromEntries(
     projects.map(p => [p.id, p])

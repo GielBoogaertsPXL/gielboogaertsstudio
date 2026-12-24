@@ -2,21 +2,15 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollReveal } from '/scripts/useScrollReveal'
-import { useSeoMeta, useHead } from '@unhead/vue'
+import { usePageSeo } from '@/seo/usePageSeo.js'
+import { useHead } from '@unhead/vue'
 import { personSchema } from '@/seo/person'
 import { getMediaDimensions } from '@/utils/mediaDimensions'
 
 const { t } = useI18n()
 
-useSeoMeta({
-  title: 'About — Giel Boogaerts',
-  description: 'Giel Boogaerts is a graphic and digital designer based in Bree, Limburg, Belgium, with a background in typography, book design and front-end development.',
-  ogTitle: 'About — Giel Boogaerts',
-  ogDescription: 'An independent design practice based in Bree, Limburg, informed by typography, conceptual thinking and a systematic approach to visual communication.',
-  ogType: 'profile',
-  twitterCard: 'summary_large_image',
-  twitterTitle: 'About — Giel Boogaerts',
-  twitterDescription: 'Graphic and digital designer with a background in typography and book design.'
+usePageSeo('about', {
+  ogType: 'profile'
 })
 
 useHead({

@@ -4,6 +4,8 @@ import {ref, computed, onUnmounted, watch} from 'vue'
 import {useHeroStore} from '@/stores/useHeroStore'
 import {getMediaDimensions} from '@/utils/mediaDimensions'
 import ManagedVideo from '@/components/ManagedVideo.vue'
+import { useSeoMeta } from '@unhead/vue'
+import { getProjectSeo } from '@/seo/projectMeta'
 
 const {locale, t} = useI18n()
 
@@ -11,6 +13,23 @@ const props = defineProps({
   project: Object,
   prev: Object,
   next: Object
+})
+
+const seo = computed(() =>
+    getProjectSeo(props.project, locale.value)
+)
+
+useSeoMeta({
+  title: () => seo.value.title,
+  description: () => seo.value.description,
+
+  ogTitle: () => seo.value.title,
+  ogDescription: () => seo.value.description,
+  ogType: 'website',
+
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => seo.value.title,
+  twitterDescription: () => seo.value.description
 })
 
 /* APP TAG VISIBILITY */

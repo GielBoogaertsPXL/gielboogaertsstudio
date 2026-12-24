@@ -1,13 +1,11 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { useSeoMeta } from '@unhead/vue'
+import { usePageSeo } from '@/seo/usePageSeo'
 
 const { t } = useI18n()
 
-useSeoMeta({
-  title: 'Not Found',
-  description: 'The requested page could not be found.',
-  robots: 'noindex, follow'
+usePageSeo('notFound', {
+  noindex: true
 })
 </script>
 <template>

@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import projects from '@/projects/projects.json'
 import ProjectPage from '@/views/ProjectPage.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
-import { useSeoMeta, useHead } from '@unhead/vue'
+import { useHead } from '@unhead/vue'
 import { createCreativeWorkSchema } from '@/seo/creativeWork'
 
 const route = useRoute()
@@ -16,31 +16,6 @@ const currentIndex = computed(() =>
 const project = computed(() =>
     currentIndex.value !== -1 ? projects[currentIndex.value] : null
 )
-
-const seoTitle = computed(() => {
-  if (!project.value) {
-    return 'Project not found — Giel Boogaerts'
-  }
-
-  return `${project.value.seo?.title || project.value.title}`
-})
-
-const seoDescription = computed(() =>
-    project.value?.seo?.description
-    || project.value?.description?.en?.[0]
-    || 'Graphic and digital design projects by Giel Boogaerts.'
-)
-
-useSeoMeta({
-  title: seoTitle,
-  description: seoDescription,
-  ogTitle: seoTitle,
-  ogDescription: seoDescription,
-  ogType: 'website',
-  twitterCard: 'summary_large_image',
-  twitterTitle: seoTitle,
-  twitterDescription: seoDescription
-})
 
 useHead(() => {
   const schema = createCreativeWorkSchema(project.value)

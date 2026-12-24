@@ -1,4 +1,33 @@
 export default {
+  seo: {
+    home: {
+      title: 'Giel Boogaerts — Graphic & Web Design',
+      description: 'Giel Boogaerts is a graphic and digital designer based in Bree, Belgium, working across visual identities, editorial design and web design.',
+      ogDescription: 'Independent graphic and digital designer based in Bree, Belgium, working across typography, visual identities, print and digital media.',
+      twitterDescription: 'Independent graphic and digital designer based in Bree, Belgium, working across typography, visual identities, print and digital media.'
+    },
+
+    work: {
+      title: 'Selected Work — Giel Boogaerts',
+      description: 'A selection of graphic and digital design projects by Giel Boogaerts.',
+      ogDescription: 'Selected projects across editorial design, print and digital media.',
+      twitterDescription: 'Selected projects across editorial design, print and digital media.'
+    },
+
+    about: {
+      title: 'About — Giel Boogaerts',
+      description: 'Giel Boogaerts is a graphic and digital designer based in Bree, Limburg, Belgium, with a background in typography, book design and front-end development.',
+      ogDescription: 'An independent design practice based in Bree, Limburg, informed by typography, conceptual thinking and a systematic approach to visual communication.',
+      twitterDescription: 'Graphic and digital designer with a background in typography and book design.'
+    },
+
+    notFound: {
+      title: 'Page not found — Giel Boogaerts',
+      description: 'The requested page could not be found.',
+      ogDescription: 'The requested page could not be found.',
+      twitterDescription: 'The requested page could not be found.'
+    }
+  },
   "nav": {
     "home": "HOME",
     "work": "WORK",

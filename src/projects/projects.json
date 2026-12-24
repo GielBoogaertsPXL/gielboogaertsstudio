@@ -4,7 +4,11 @@
 
     "seo": {
       "title": "Type-Inter-Play",
-      "description": "Experimental editorial design project exploring typography as a navigational system within printed publications."
+      "description": "Experimental editorial design project exploring typography as a navigational system within printed publications.",
+      "nl": {
+        "title": "Type-Inter-Play",
+        "description": "Experimenteel redactioneel ontwerpproject waarin typografie als navigatiesysteem binnen gedrukte publicaties wordt onderzocht."
+      }
     },
 
     "title": "TYPE-INTER-PLAY",
@@ -97,7 +101,11 @@
 
     "seo": {
       "title": "Phonetic Alphabet Archive",
-      "description": "Interactive digital archive of phonetic alphabets."
+      "description": "Interactive digital archive of phonetic alphabets.",
+      "nl": {
+        "title": "Phonetic Alphabet Archive",
+        "description": "Interactief digitaal archief van fonetische alfabetten waarin typografie, historisch onderzoek en taalkunde samenkomen."
+      }
     },
 
     "title": "PHONETIC ALPHABET ARCHIVE",
@@ -192,7 +200,11 @@
 
     "seo": {
       "title": "Hybrid Publishing",
-      "description": "Collaborative publication with concert photographer Senne Houben."
+      "description": "Collaborative publication with concert photographer Senne Houben.",
+      "nl": {
+        "title": "Hybrid Publishing",
+        "description": "Publicatie in samenwerking met concertfotograaf Senne Houben, waarin hybride redactionele structuren en twee leesrichtingen worden onderzocht."
+      }
     },
 
     "title": "HYBRID PUBLISHING",
@@ -302,7 +314,11 @@
 
     "seo": {
       "title": "Microtype",
-      "description": "Typographic booklet and poster based on an article by Martin Majoor, exploring navigation between interconnected printed formats."
+      "description": "Typographic booklet and poster based on an article by Martin Majoor, exploring navigation between interconnected printed formats.",
+      "nl": {
+        "title": "Microtype",
+        "description": "Typografisch boekje en poster gebaseerd op een artikel van Martin Majoor, met een navigatiesysteem tussen twee verbonden drukwerken."
+      }
     },
 
     "title": "MICROTYPE",
@@ -389,7 +405,11 @@
 
     "seo": {
       "title": "EOPA — Encyclopedia of Phonetic Alphabets",
-      "description": "A three-volume typographic research publication documenting 51 phonetic alphabets and over 3,700 graphemes."
+      "description": "A three-volume typographic research publication documenting 51 phonetic alphabets and over 3,700 graphemes.",
+      "nl": {
+        "title": "EOPA — Encyclopedie van fonetische alfabetten",
+        "description": "Driedelige typografische onderzoekspublicatie waarin 51 fonetische alfabetten en meer dan 3.700 grafemen worden gedocumenteerd."
+      }
     },
 
     "title": "EOPA",
@@ -545,7 +565,11 @@
 
     "seo": {
       "title": "Virga Jesse Festivities 2024",
-      "description": "Publication design for the Rik Rappoort exhibition during the 2024 Virga Jesse Festivities."
+      "description": "Publication design for the Rik Rappoort exhibition during the 2024 Virga Jesse Festivities.",
+      "nl": {
+        "title": "Virga Jessefeesten 2024",
+        "description": "Publicatieontwerp voor de eretentoonstelling van Rik Rappoort tijdens de Virga Jessefeesten van 2024."
+      }
     },
 
     "title": "VIRGA JESSE",
@@ -622,7 +646,11 @@
 
     "seo": {
       "title": "Jumbled Script",
-      "description": "Experimental graphic book and poster series investigating how typography can visualise the experience of dyslexia."
+      "description": "Experimental graphic book and poster series investigating how typography can visualise the experience of dyslexia.",
+      "nl": {
+        "title": "Jumbled Script",
+        "description": "Experimenteel grafisch boek en posterreeks waarin wordt onderzocht hoe typografie de ervaring van dyslexie kan visualiseren."
+      }
     },
 
     "title": "JUMBLED SCRIPT",
